@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Building2, ExternalLink, Github } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa6";
 
-import { usePortfolioProjects } from "@/hooks/use-public-portfolio";
+import { getPortfolioProjects } from "@/lib/portfolio-projects";
 import type { PortfolioProject } from "@/constants/types";
 import { cn } from "@/lib/utils";
 
@@ -101,7 +101,7 @@ function ProjectPreview({
 }
 
 export default function ProjectsPage() {
-  const { projects } = usePortfolioProjects();
+  const projects = getPortfolioProjects();
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -145,9 +145,8 @@ export default function ProjectsPage() {
           </h1>
           <p className="text-muted-foreground leading-relaxed max-w-2xl">
             Real client projects across WordPress, React, React Native, and
-            business-focused website builds. Each project can now include
-            editable contribution notes, implementation details, and visual
-            sections from the Laravel backend.
+            business-focused website builds. Open a project to explore its
+            overview, technology stack, and contribution sections.
           </p>
         </div>
 
@@ -182,27 +181,16 @@ export default function ProjectsPage() {
             >
               <span className="pointer-events-none absolute inset-0 opacity-0 blur-2xl transition-opacity duration-700 group-hover/card:opacity-100 bg-[radial-gradient(circle_at_50%_0%,rgba(124,58,237,0.28),transparent_42%)]" />
               <div className="relative z-10 flex h-full flex-col">
-                {project.project_url ? (
-                  <a
-                    href={project.project_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <ProjectPreview
-                      image={project.image_url}
-                      title={project.title}
-                    />
-                  </a>
-                ) : (
-                  <div className="block">
-                    <ProjectPreview
-                      image={project.image_url}
-                      title={project.title}
-                    />
-                  </div>
-                )}
+                <Link
+                  href={"/project/" + project.slug}
+                  className="block"
+                  aria-label={"View " + project.title + " project details"}
+                >
+                  <ProjectPreview
+                    image={project.image_url}
+                    title={project.title}
+                  />
+                </Link>
                 <div className="flex items-start justify-between mb-4 gap-4">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="text-xs font-mono text-primary px-3 py-1 rounded-full bg-primary/10">
@@ -247,31 +235,18 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                {project.project_url ? (
-                  <a
-                    href={project.project_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <h3 className="text-lg font-bold text-foreground group-hover/card:text-primary transition-colors mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                      {project.description}
-                    </p>
-                  </a>
-                ) : (
-                  <div className="block">
-                    <h3 className="text-lg font-bold text-foreground group-hover/card:text-primary transition-colors mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                      {project.description}
-                    </p>
-                  </div>
-                )}
+                <Link
+                  href={"/project/" + project.slug}
+                  className="block"
+                  aria-label={"Read " + project.title + " project details"}
+                >
+                  <h3 className="text-lg font-bold text-foreground group-hover/card:text-primary transition-colors mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                    {project.description}
+                  </p>
+                </Link>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
                   {project.tech_stack.map((tech) => (

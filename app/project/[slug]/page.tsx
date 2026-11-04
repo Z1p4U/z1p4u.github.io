@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
 
-import { ProjectDetailClient } from "@/page/website/project/detail-page";
-import { fallbackProjects, getFallbackProject } from "@/lib/portfolio-data";
+import { ProjectDetailView } from "@/page/website/project/detail-page";
+import {
+  getPortfolioProjectBySlug,
+  getPortfolioProjectSlugs,
+} from "@/lib/portfolio-projects";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return fallbackProjects.map((project) => ({
-    slug: project.slug,
-  }));
+  return getPortfolioProjectSlugs().map((slug) => ({ slug }));
 }
 
 export default async function ProjectDetailPage({
@@ -17,15 +18,9 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const fallbackProject = getFallbackProject(slug);
+  const project = getPortfolioProjectBySlug(slug);
 
-  if (!fallbackProject) notFound();
+  if (!project) notFound();
 
-  return (
-    <ProjectDetailClient
-      key={slug}
-      slug={slug}
-      fallbackProject={fallbackProject}
-    />
-  );
+  return <ProjectDetailView project={project} />;
 }

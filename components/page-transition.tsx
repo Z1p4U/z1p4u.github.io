@@ -14,6 +14,7 @@ import {
   InitialHomeLoader,
   INITIAL_HOME_LOADER_BACKGROUND,
 } from "@/components/initial-home-loader";
+import { getPortfolioProjectBySlug } from "@/lib/portfolio-projects";
 
 type PageTransitionProps = {
   children: ReactNode;
@@ -24,10 +25,21 @@ const routeLabels: Record<string, string> = {
   "/about": "About",
   "/service": "Services",
   "/project": "Projects",
+  "/projects": "Projects",
   "/pricing": "Pricing",
   "/contact": "Contact",
   "/credits": "Credits",
 };
+
+function getRouteLabel(pathname: string): string {
+  const knownLabel = routeLabels[pathname];
+  if (knownLabel) return knownLabel;
+
+  const projectSlug = pathname.match(/^\/project\/([^/]+)\/?$/)?.[1];
+  return projectSlug
+    ? (getPortfolioProjectBySlug(projectSlug)?.title ?? "Page")
+    : "Page";
+}
 
 const scrollLockKeys = new Set([
   " ",
@@ -47,7 +59,7 @@ const routeVeilStyle: CSSProperties = {
 
 export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
-  const label = routeLabels[pathname] ?? "Page";
+  const label = getRouteLabel(pathname);
   const previousPathnameRef = useRef(pathname);
   const shouldShowInitialIntro = pathname === "/";
   const introActiveRef = useRef(shouldShowInitialIntro);

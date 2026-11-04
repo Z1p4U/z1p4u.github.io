@@ -4,21 +4,24 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
-import { ProjectDetailClient } from "@/page/website/project/detail-page";
-import { getFallbackProject } from "@/lib/portfolio-data";
+import { ProjectDetailView } from "@/page/website/project/detail-page";
+import { getPortfolioProjectBySlug } from "@/lib/portfolio-projects";
 
 export function ProjectDetailByQuery() {
   const searchParams = useSearchParams();
   const slug = searchParams.get("slug") ?? "";
+  const project = slug ? getPortfolioProjectBySlug(slug) : null;
 
-  if (!slug) {
+  if (!project) {
     return (
       <div className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.24em] text-primary">
             Project Detail
           </p>
-          <h1 className="mt-3 text-3xl font-semibold">Missing project slug</h1>
+          <h1 className="mt-3 text-3xl font-semibold">
+            {slug ? "Project not found" : "Missing project slug"}
+          </h1>
           <Link
             href="/project"
             className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
@@ -31,11 +34,5 @@ export function ProjectDetailByQuery() {
     );
   }
 
-  return (
-    <ProjectDetailClient
-      key={slug}
-      slug={slug}
-      fallbackProject={getFallbackProject(slug)}
-    />
-  );
+  return <ProjectDetailView key={slug} project={project} />;
 }

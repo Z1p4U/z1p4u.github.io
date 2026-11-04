@@ -24,6 +24,8 @@ export function Navbar() {
   const pathname = usePathname();
 
   const visibleNavLinks = navLinks.filter((link) => link.visible);
+  const isActiveRoute = (href: string) =>
+    pathname === href || (href === "/project" && pathname === "/projects");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,7 +47,7 @@ export function Navbar() {
   const renderDesktopLinks = () => (
     <div className="hidden md:flex items-center gap-2">
       {visibleNavLinks.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = isActiveRoute(link.href);
         return (
           <MagnetBtn key={link.href} strength={0.34}>
             <Link
@@ -140,7 +142,7 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className={cn(
                   "nav_link hover:no-underline",
-                  pathname === link.href && "active",
+                  isActiveRoute(link.href) && "active",
                 )}
               >
                 {link.label}

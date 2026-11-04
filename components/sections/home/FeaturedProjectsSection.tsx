@@ -9,13 +9,11 @@ import {
   type MouseEvent,
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
-import { fallbackProjects } from "@/lib/portfolio-data";
+import { getFeaturedPortfolioProjects } from "@/lib/portfolio-projects";
 import type { PortfolioProject } from "@/constants/types";
-import { usePortfolioOverview } from "@/hooks/use-public-portfolio";
 
 const previewThemes = [
   {
@@ -61,14 +59,7 @@ function getFloatingPreviewSize(project: PortfolioProject) {
 }
 
 export function FeaturedProjectsSection() {
-  const { featured_projects } = usePortfolioOverview();
-  const featuredProjects = useMemo(
-    () =>
-      featured_projects.length > 0
-        ? featured_projects
-        : fallbackProjects.filter((project) => project.is_featured),
-    [featured_projects],
-  );
+  const featuredProjects = getFeaturedPortfolioProjects();
   const sectionRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const previewInnerRef = useRef<HTMLDivElement>(null);
@@ -424,29 +415,17 @@ export function FeaturedProjectsSection() {
               </>
             );
 
-            return project.project_url ? (
-              <a
+            return (
+              <Link
                 key={project.slug}
-                href={project.project_url}
-                target="_blank"
-                rel="noreferrer"
+                href={"/project/" + project.slug}
                 onMouseEnter={(event) => showFloatingLayers(i, event)}
-                onMouseMove={moveFloatingLayers}
+                onMouseMove={(event) => moveFloatingLayers(event, i)}
                 className={projectClassName}
                 style={projectStyle}
               >
                 {projectContent}
-              </a>
-            ) : (
-              <div
-                key={project.slug}
-                onMouseEnter={(event) => showFloatingLayers(i, event)}
-                onMouseMove={moveFloatingLayers}
-                className={projectClassName}
-                style={projectStyle}
-              >
-                {projectContent}
-              </div>
+              </Link>
             );
           })}
         </div>
