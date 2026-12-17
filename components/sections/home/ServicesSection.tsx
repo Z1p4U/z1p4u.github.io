@@ -52,13 +52,13 @@ export function ServicesSection() {
   return (
     <section id="services" className="relative z-10 py-24 px-6 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-4 mb-4">
+        <div data-reveal className="flex items-center gap-4 mb-4">
           <div className="h-px w-12 bg-primary" />
           <span className="text-xs font-mono tracking-[0.3em] text-primary uppercase">
             Services
           </span>
         </div>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-foreground text-balance">
             {"What I can build"}
             <br />
@@ -73,7 +73,7 @@ export function ServicesSection() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/30 rounded-xl overflow-hidden">
+        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/30 rounded-xl overflow-hidden">
           {services.map((service) => (
             <div
               key={service.title}

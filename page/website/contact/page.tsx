@@ -123,7 +123,7 @@ export default function ContactPage() {
   return (
     <section id="contact" className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             Contact
           </p>
@@ -137,7 +137,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div data-reveal-group className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {contactInfo.map((info) => (
             <div
               key={info.label}
@@ -169,7 +169,7 @@ export default function ContactPage() {
 
         <div className="grid items-start gap-6 lg:grid-cols-5">
           {/* Contact Form */}
-          <div className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3">
+          <div data-reveal className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3">
             {submitted ? (
               <Card className="border-primary/30 bg-primary/5 shadow-none">
                 <CardHeader className="items-center text-center">
@@ -309,7 +309,7 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Info Sidebar */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
+          <div data-reveal-group className="lg:col-span-2 flex flex-col gap-6">
             <div className="p-6 rounded-2xl border border-border/50 bg-secondary/30">
               <p className="text-xs font-mono tracking-[0.25em] text-primary uppercase mb-3">
                 Quick Contact

@@ -132,7 +132,7 @@ export function ProjectDetailView({
           Back to Projects
         </Link>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div data-reveal-group className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
           <div className="min-w-0">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-mono text-primary">
@@ -204,7 +204,7 @@ export function ProjectDetailView({
         </div>
 
         {project.image_url ? (
-          <div className="mt-12 overflow-hidden rounded-2xl border border-border/50 bg-secondary/25">
+          <div data-reveal className="mt-12 overflow-hidden rounded-2xl border border-border/50 bg-secondary/25">
             <div className="relative aspect-[16/8] min-h-[260px]">
               <Image
                 src={project.image_url}
@@ -219,7 +219,7 @@ export function ProjectDetailView({
           </div>
         ) : null}
 
-        <div className="mt-8">
+        <div data-reveal-group className="mt-8">
           {sections.map((section, index) => (
             <DetailSection
               key={section.id ?? `${section.title}-${index}`}

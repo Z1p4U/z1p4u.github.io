@@ -59,7 +59,7 @@ export default function CreditsPage() {
   return (
     <section className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             Credits
           </p>
@@ -72,7 +72,7 @@ export default function CreditsPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div data-reveal-group className="grid md:grid-cols-2 gap-6">
           {attributions.map((item) => (
             <article
               key={item.name}

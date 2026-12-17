@@ -136,7 +136,7 @@ export default function ServicesPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             Services
           </p>
@@ -151,7 +151,7 @@ export default function ServicesPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4 mb-12">
+        <div data-reveal-group className="grid md:grid-cols-3 gap-4 mb-12">
           <div className="group relative overflow-hidden p-4 rounded-xl border border-border/50 bg-secondary/30 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/45 hover:shadow-[0_18px_45px_rgba(124,58,237,0.12)]">
             <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <p className="text-lg font-semibold text-primary">3+ Years</p>
@@ -169,7 +169,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-24">
+        <div data-reveal-group className="grid md:grid-cols-2 gap-6 mb-24">
           {services.map((service) => (
             <article
               key={service.title}
@@ -220,7 +220,7 @@ export default function ServicesPage() {
         </div>
 
         <div className="mb-24">
-          <div className="mb-8">
+          <div data-reveal className="mb-8">
             <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-3">
               Process
             </p>
@@ -228,7 +228,7 @@ export default function ServicesPage() {
               How I Work
             </h2>
           </div>
-          <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div data-reveal-group className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {process.map((item) => (
               <div
                 key={item.step}
@@ -248,7 +248,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <div className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
+        <div data-reveal className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
           <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-3 text-balance">
             Have a Project in Mind?

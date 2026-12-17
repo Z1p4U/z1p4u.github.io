@@ -37,7 +37,7 @@ export default function DashboardLoginPage() {
 
   return (
     <main className="min-h-screen bg-background px-6 py-8 text-foreground">
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center">
+      <div data-reveal-group className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col justify-center">
         <Link
           href="/"
           className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"

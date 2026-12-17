@@ -6,12 +6,14 @@ import { GoogleAnalyticsPageView } from "@/components/google-analytics-page-view
 import { Navbar } from "@/components/navbar";
 import { PageTransition } from "@/components/page-transition";
 import { StarField } from "@/components/star-field";
+import { useSectionReveals } from "@/hooks/use-section-reveals";
 
 const GA_MEASUREMENT_ID = "G-RC2J8C15WC";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isDashboard = pathname?.startsWith("/dashboard");
+  useSectionReveals(pathname);
 
   if (isDashboard) {
     return <>{children}</>;

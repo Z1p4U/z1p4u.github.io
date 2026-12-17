@@ -68,7 +68,7 @@ export function HeroSection() {
 
   return (
     <section className="relative z-10 min-h-screen flex flex-col justify-center px-6 lg:px-16 pt-30 lg:pt-44">
-      <div className="max-w-7xl mx-auto w-full">
+      <div data-reveal-group className="max-w-7xl mx-auto w-full">
         {/* Overline */}
         <div className="flex items-center gap-4 mb-8">
           <div className="h-px w-12 bg-primary" />

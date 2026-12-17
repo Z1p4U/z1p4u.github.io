@@ -75,7 +75,7 @@ export default function PricingPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             Pricing
           </p>
@@ -90,7 +90,7 @@ export default function PricingPage() {
         </div>
 
         {/* Plans */}
-        <div className="grid md:grid-cols-3 gap-6 mb-24">
+        <div data-reveal-group className="grid md:grid-cols-3 gap-6 mb-24">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -139,8 +139,8 @@ export default function PricingPage() {
 
         {/* Add-ons */}
         <div className="mb-24">
-          <h2 className="text-2xl font-bold text-foreground mb-8 text-center">Add-ons & Extras</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <h2 data-reveal className="text-2xl font-bold text-foreground mb-8 text-center">Add-ons & Extras</h2>
+          <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {addons.map((addon) => (
               <div
                 key={addon.name}
@@ -154,7 +154,7 @@ export default function PricingPage() {
         </div>
 
         {/* FAQ / CTA */}
-        <div className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
+        <div data-reveal className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
           <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-3 text-balance">
             Not Sure Which Plan Fits?

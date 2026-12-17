@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { Building2, ExternalLink, Github } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa6";
 
+import { ProjectLink } from "@/components/project-link";
 import { getPortfolioProjects } from "@/lib/portfolio-projects";
 import type { PortfolioProject } from "@/constants/types";
 import { cn } from "@/lib/utils";
@@ -14,17 +15,17 @@ const PROJECTS_PER_PAGE = 8;
 
 const featuredProjectOrder = [
   "Iku Team",
-  "Golden Eugenia Myanmar",
   "Myat Taw Win",
   "City Hospital Mandalay",
   "Power Nine Group",
   "Zay Yar Lin Photography",
   "India Myanmar Chamber of Commerce",
   "Asia Beauty Paradise",
+  "Royal Shambella",
 ];
 
 const pinnedLastProjectOrder = [
-  "Royal Shambella",
+  "Golden Eugenia Myanmar",
   "Quan Zhu Fuan",
   "OMUK Myanmar",
   "Royal Immigrate",
@@ -121,7 +122,9 @@ export default function ProjectsPage() {
   const filtered =
     activeCategory === "All"
       ? orderedProjects
-      : orderedProjects.filter((project) => project.category === activeCategory);
+      : orderedProjects.filter(
+          (project) => project.category === activeCategory,
+        );
 
   const totalPages = Math.max(
     1,
@@ -136,21 +139,21 @@ export default function ProjectsPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             My Work
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
-            Projects & Case Studies
+            Projects
           </h1>
           <p className="text-muted-foreground leading-relaxed max-w-2xl">
-            Real client projects across WordPress, React, React Native, and
-            business-focused website builds. Open a project to explore its
-            overview, technology stack, and contribution sections.
+            Explore websites and mobile apps I built for clients using
+            WordPress, React, and React Native. Select a project to visit its
+            website or Google Play listing.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div data-reveal className="flex flex-wrap gap-2 mb-12">
           {categories.map((category) => (
             <button
               key={category}
@@ -170,27 +173,25 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div data-reveal-group className="grid md:grid-cols-2 gap-6">
           {paginatedProjects.map((project) => (
             <div
               key={project.slug}
               className={cn(
-                "group/card relative h-full overflow-hidden rounded-2xl border border-border/50 bg-secondary/30 p-5 transition-all duration-500 hover:border-primary/30 hover:bg-secondary/40 hover:shadow-[0_24px_70px_rgba(0,0,0,0.28)]",
+                "relative h-full overflow-hidden rounded-2xl border border-border/50 bg-secondary/30 p-5 transition-all duration-500",
+                project.project_url &&
+                  "group/card hover:border-primary/30 hover:bg-secondary/40 hover:shadow-[0_24px_70px_rgba(0,0,0,0.28)]",
                 project.lowVisibility && "opacity-80",
               )}
             >
               <span className="pointer-events-none absolute inset-0 opacity-0 blur-2xl transition-opacity duration-700 group-hover/card:opacity-100 bg-[radial-gradient(circle_at_50%_0%,rgba(124,58,237,0.28),transparent_42%)]" />
               <div className="relative z-10 flex h-full flex-col">
-                <Link
-                  href={"/project/" + project.slug}
-                  className="block"
-                  aria-label={"View " + project.title + " project details"}
-                >
+                <ProjectLink project={project} className="block">
                   <ProjectPreview
                     image={project.image_url}
                     title={project.title}
                   />
-                </Link>
+                </ProjectLink>
                 <div className="flex items-start justify-between mb-4 gap-4">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="text-xs font-mono text-primary px-3 py-1 rounded-full bg-primary/10">
@@ -205,7 +206,9 @@ export default function ProjectsPage() {
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <a
-                      href={project.repository_url ?? "https://github.com/Z1p4U"}
+                      href={
+                        project.repository_url ?? "https://github.com/Z1p4U"
+                      }
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`View ${project.title} code`}
@@ -214,15 +217,8 @@ export default function ProjectsPage() {
                       <Github className="w-4 h-4" />
                     </a>
                     {project.project_url ? (
-                      <a
-                        href={project.project_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={
-                          project.linkKind === "android"
-                            ? `Open ${project.title} on Play Store`
-                            : `Visit ${project.title}`
-                        }
+                      <ProjectLink
+                        project={project}
                         className="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
                       >
                         {project.linkKind === "android" ? (
@@ -230,23 +226,19 @@ export default function ProjectsPage() {
                         ) : (
                           <ExternalLink className="w-4 h-4" />
                         )}
-                      </a>
+                      </ProjectLink>
                     ) : null}
                   </div>
                 </div>
 
-                <Link
-                  href={"/project/" + project.slug}
-                  className="block"
-                  aria-label={"Read " + project.title + " project details"}
-                >
+                <ProjectLink project={project} className="block">
                   <h3 className="text-lg font-bold text-foreground group-hover/card:text-primary transition-colors mb-2">
                     {project.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                     {project.description}
                   </p>
-                </Link>
+                </ProjectLink>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
                   {project.tech_stack.map((tech) => (
@@ -264,7 +256,10 @@ export default function ProjectsPage() {
         </div>
 
         {totalPages > 1 && (
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <div
+            data-reveal
+            className="mt-10 flex flex-wrap items-center justify-center gap-2"
+          >
             <button
               type="button"
               onClick={() =>
@@ -310,7 +305,10 @@ export default function ProjectsPage() {
           </div>
         )}
 
-        <div className="mt-12 p-6 rounded-2xl border border-primary/20 bg-primary/5">
+        <div
+          data-reveal
+          className="mt-12 p-6 rounded-2xl border border-primary/20 bg-primary/5"
+        >
           <p className="text-sm text-muted-foreground leading-relaxed">
             I also have in-house POS systems, HR software, and internal apps
             that are still in development or private by owner policy. If you

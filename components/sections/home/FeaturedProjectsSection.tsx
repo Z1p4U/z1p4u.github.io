@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { ProjectLink } from "@/components/project-link";
 import { getFeaturedPortfolioProjects } from "@/lib/portfolio-projects";
 import type { PortfolioProject } from "@/constants/types";
 
@@ -238,7 +239,7 @@ export function FeaturedProjectsSection() {
         onMouseLeave={hideFloatingLayers}
         className="relative max-w-7xl mx-auto"
       >
-        <div className="flex items-end justify-between mb-16">
+        <div data-reveal className="flex items-end justify-between mb-16">
           <div>
             <div className="flex items-center gap-4 mb-4">
               <div className="h-px w-12 bg-primary" />
@@ -262,7 +263,7 @@ export function FeaturedProjectsSection() {
         <div
           ref={previewRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[1.35rem] border border-primary/20 bg-secondary/90 shadow-[0_32px_90px_rgba(0,0,0,0.45)] transition-[width,height] duration-300 md:block"
+          className="pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[1.35rem] border border-primary/20 bg-secondary/90 shadow-[0_32px_90px_rgba(0,0,0,0.45)] transition-[width,height] duration-300 md:motion-safe:block"
           style={{
             width: activePreviewSize.width,
             height: activePreviewSize.height,
@@ -352,12 +353,12 @@ export function FeaturedProjectsSection() {
         <div
           ref={cursorRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden h-24 w-24 items-center justify-center rounded-full bg-[#4357f2] text-sm font-medium text-white shadow-[0_18px_38px_rgba(67,87,242,0.35)] md:flex"
+          className="pointer-events-none absolute left-0 top-0 z-30 hidden h-24 w-24 items-center justify-center rounded-full bg-[#4357f2] text-sm font-medium text-white shadow-[0_18px_38px_rgba(67,87,242,0.35)] md:motion-safe:flex"
         >
           View
         </div>
 
-        <div className="relative flex flex-col">
+        <div data-reveal-group className="relative flex flex-col">
           {featuredProjects.map((project, i) => {
             const isDimmed = isHovering && activeIndex !== i;
             const preview = getProjectPreview(project, i);
@@ -416,16 +417,16 @@ export function FeaturedProjectsSection() {
             );
 
             return (
-              <Link
+              <ProjectLink
                 key={project.slug}
-                href={"/project/" + project.slug}
+                project={project}
                 onMouseEnter={(event) => showFloatingLayers(i, event)}
                 onMouseMove={(event) => moveFloatingLayers(event, i)}
                 className={projectClassName}
                 style={projectStyle}
               >
                 {projectContent}
-              </Link>
+              </ProjectLink>
             );
           })}
         </div>

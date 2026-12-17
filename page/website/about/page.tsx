@@ -88,7 +88,7 @@ export default function AboutPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             About Me
           </p>
@@ -105,7 +105,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           {highlights.map((item) => (
             <div
               key={item.label}
@@ -125,7 +125,7 @@ export default function AboutPage() {
         </div>
 
         <div className="grid lg:grid-cols-5 gap-6 mb-24">
-          <div className="lg:col-span-3 p-8 rounded-2xl border border-border/50 bg-secondary/30">
+          <div data-reveal className="lg:col-span-3 p-8 rounded-2xl border border-border/50 bg-secondary/30">
             <h2 className="text-2xl font-bold text-foreground mb-6">Professional Summary</h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
@@ -153,7 +153,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-2 flex flex-col gap-4">
+          <div data-reveal-group className="lg:col-span-2 flex flex-col gap-4">
             {timeline.map((item) => (
               <div
                 key={`${item.year}-${item.title}`}
@@ -177,11 +177,11 @@ export default function AboutPage() {
         </div>
 
         <div>
-          <div className="flex items-center gap-3 mb-8">
+          <div data-reveal className="flex items-center gap-3 mb-8">
             <Heart className="w-5 h-5 text-primary" />
             <h2 className="text-2xl font-bold text-foreground">How I Work</h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div data-reveal-group className="grid sm:grid-cols-2 gap-6">
             {values.map((value) => (
               <div
                 key={value.title}

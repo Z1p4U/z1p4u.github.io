@@ -23,7 +23,7 @@ export function Footer() {
   const pathname = usePathname();
 
   return (
-    <footer className="relative z-10 mt-20">
+    <footer data-reveal className="relative z-10 mt-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-16 pt-12 pb-7 rounded-t-3xl border-t border-primary/20 bg-gradient-to-b from-secondary/50 to-background/90 backdrop-blur-sm">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">

@@ -84,7 +84,7 @@ export function DashboardShell({
           </div>
         </aside>
 
-        <section className="relative min-w-0 px-5 py-6 md:px-8">
+        <section data-reveal-group className="relative min-w-0 px-5 py-6 md:px-8">
           <header className="mb-6 flex flex-col justify-between gap-4 border-b border-border/50 pb-5 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.24em] text-primary">

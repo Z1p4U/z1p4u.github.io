@@ -14,7 +14,7 @@ export function ProjectDetailByQuery() {
 
   if (!project) {
     return (
-      <div className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
+      <div data-reveal className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.24em] text-primary">
             Project Detail

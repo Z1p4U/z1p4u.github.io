@@ -57,6 +57,10 @@ const routeVeilStyle: CSSProperties = {
   background: INITIAL_HOME_LOADER_BACKGROUND,
 };
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
   const label = getRouteLabel(pathname);
@@ -71,6 +75,10 @@ export function PageTransition({ children }: PageTransitionProps) {
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       setIsHydrated(true);
+      if (prefersReducedMotion()) {
+        introActiveRef.current = false;
+        setShowIntro(false);
+      }
     });
 
     return () => {
@@ -79,7 +87,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   }, []);
 
   useEffect(() => {
-    if (!isMotionBlocking) {
+    if (!isMotionBlocking || prefersReducedMotion()) {
       return;
     }
 
@@ -219,7 +227,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
     previousPathnameRef.current = pathname;
 
-    if (introActiveRef.current) {
+    if (introActiveRef.current || prefersReducedMotion()) {
       return;
     }
 

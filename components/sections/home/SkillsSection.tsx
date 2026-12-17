@@ -56,17 +56,17 @@ export function SkillsSection() {
   return (
     <section id="skills" className="relative z-10 py-24 px-6 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-4 mb-4">
+        <div data-reveal className="flex items-center gap-4 mb-4">
           <div className="h-px w-12 bg-primary" />
           <span className="text-xs font-mono tracking-[0.3em] text-primary uppercase">
             Skills
           </span>
         </div>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-16 text-balance">
+        <h2 data-reveal className="text-3xl md:text-5xl font-bold text-foreground mb-16 text-balance">
           {"My Tech Stack"}
         </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skills.map((skill) => (
             <div
               key={skill.title}
