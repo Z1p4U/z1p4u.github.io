@@ -18,6 +18,29 @@ a.site-text-link:is(:active, :focus-visible) {
   color: var(--link-hover);
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-text-link > .lucide {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .site-text-link:is(:hover, :focus-visible) > .lucide-arrow-right {
+    transform: translateX(4px);
+  }
+
+  .site-text-link:is(:hover, :focus-visible) > .lucide-arrow-left {
+    transform: translateX(-4px);
+  }
+
+  .site-text-link:is(:hover, :focus-visible) > .lucide-arrow-down {
+    transform: translateY(4px);
+  }
+
+  .site-text-link:is(:hover, :focus-visible)
+    > :is(.lucide-arrow-up-right, .lucide-external-link) {
+    transform: translate(3px, -3px);
+  }
+}
+
 /* The same cursor-centred circle fills quiet controls and clears solid ones.
    Only the background layer changes. The border and label stay visible. */
 @property --button-radius {
