@@ -14,16 +14,17 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import axiosInstance from "@/constants/axios";
 import { location, phoneNumbers } from "@/constants/profile";
-import { endpoints } from "@/constants/endpoints";
+
+const contactEmail = "zipshigoto310801@gmail.com";
+const emailLink = `mailto:${contactEmail}`;
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "zipshigoto310801@gmail.com",
-    href: "mailto:zipshigoto310801@gmail.com",
+    value: contactEmail,
+    href: emailLink,
   },
   {
     icon: Phone,
@@ -47,7 +48,7 @@ const contactInfo = [
 
 const socialLinks = [
   { icon: Github, label: "GitHub", href: "https://github.com/Z1p4U" },
-  { icon: Mail, label: "Email", href: "mailto:zipshigoto310801@gmail.com" },
+  { icon: Mail, label: "Email", href: emailLink },
 ];
 
 const budgetRanges = [
@@ -66,55 +67,56 @@ export default function ContactPage() {
     budget: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [sendError, setSendError] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const isSending = status === "sending";
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service")?.slice(0, 100);
+    if (!service) return;
     const frame = window.requestAnimationFrame(() => {
-      if (params.has("sent")) setSubmitted(true);
-      if (service)
-        setFormState((current) =>
-          current.subject ? current : { ...current, subject: service },
-        );
+      setFormState((current) =>
+        current.subject ? current : { ...current, subject: service },
+      );
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const resetForm = () => {
-    setSubmitted(false);
-    setIsSending(false);
-    setSendError(null);
+    setStatus("idle");
     setFormState({ name: "", email: "", subject: "", budget: "", message: "" });
   };
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsSending(true);
-    setSendError(null);
+    if (isSending) return;
+    setStatus("sending");
 
     try {
-      await axiosInstance.post(endpoints.CONTACT_MESSAGES, {
-        ...formState,
-        budget: formState.budget || null,
-      });
-
-      setSubmitted(true);
-      setFormState({
-        name: "",
-        email: "",
-        subject: "",
-        budget: "",
-        message: "",
-      });
-    } catch {
-      setSendError(
-        "I could not send this through the API. Please email me directly for now.",
+      const data = new FormData(event.currentTarget);
+      const budget = budgetRanges.find(
+        (range) => range.value === data.get("budget"),
       );
-    } finally {
-      setIsSending(false);
+      data.set("budget", budget?.label ?? "Not selected");
+      data.set("_subject", "New portfolio contact form message");
+      data.set("_template", "table");
+
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${contactEmail}`,
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+          signal: AbortSignal.timeout(15000),
+        },
+      );
+      const result = await response.json();
+      const accepted = result.success === true || result.success === "true";
+      setStatus(response.ok && accepted ? "sent" : "error");
+    } catch {
+      setStatus("error");
     }
   };
 
@@ -186,8 +188,11 @@ export default function ContactPage() {
             data-reveal
             className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3"
           >
-            {submitted ? (
-              <Card className="border-primary/30 bg-primary/5 shadow-none">
+            {status === "sent" ? (
+              <Card
+                role="status"
+                className="border-primary/30 bg-primary/5 shadow-none"
+              >
                 <CardHeader className="items-center text-center">
                   <div className="w-16 h-16 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-2">
                     <Send className="w-6 h-6" />
@@ -211,7 +216,19 @@ export default function ContactPage() {
                 </CardContent>
               </Card>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <form
+                action={`https://formsubmit.co/${contactEmail}`}
+                method="post"
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-6"
+              >
+                <input
+                  type="text"
+                  name="_honey"
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="name">Name</Label>
@@ -298,9 +315,20 @@ export default function ContactPage() {
                   />
                 </div>
 
-                {sendError ? (
-                  <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-                    {sendError}
+                {status === "error" ? (
+                  <p
+                    role="alert"
+                    className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-red-300"
+                  >
+                    I couldn’t confirm your message was sent. Please try again
+                    or email me at{" "}
+                    <a
+                      href={emailLink}
+                      className="site-text-link break-all underline underline-offset-4"
+                    >
+                      {contactEmail}
+                    </a>
+                    .
                   </p>
                 ) : null}
 

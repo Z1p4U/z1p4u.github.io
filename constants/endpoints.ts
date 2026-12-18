@@ -3,7 +3,6 @@ export const API_BASE_URL =
 
 export const endpoints = {
   PORTFOLIO: "/portfolio",
-  CONTACT_MESSAGES: "/contact-messages",
 
   LOGIN: "/auth/login",
   ME: "/auth/me",
