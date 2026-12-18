@@ -1,8 +1,5 @@
-"use client";
-
 import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
-import { setOutlineButtonPosition } from "@/lib/outline-button";
 
 export function ContactSection() {
   return (
@@ -21,19 +18,17 @@ export function ContactSection() {
           {"in mind?"}
         </h2>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-start gap-6">
+        <div className="mt-8 flex flex-col sm:flex-row items-start gap-3">
           <Link
             href="/contact"
-            className="site-filled-button group gap-3 px-8 py-4 font-medium rounded-lg"
-            onPointerEnter={setOutlineButtonPosition}
-            onPointerMove={setOutlineButtonPosition}
+            className="site-filled-button group gap-2 px-5 min-h-12 font-medium rounded-lg"
           >
-            <span>{"Let's discuss"}</span>
+            <span>{"Let's Talk"}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
           <Link
             href="mailto:zipshigoto310801@gmail.com"
-            className="flex items-center gap-3 px-8 py-4 text-muted-foreground hover:text-primary transition-colors"
+            className="site-text-link inline-flex min-h-12 items-center gap-2 text-muted-foreground text-sm sm:px-4 sm:text-base"
           >
             <Mail className="w-4 h-4" />
             zipshigoto310801@gmail.com

@@ -4,14 +4,14 @@ import { Suspense } from "react";
 import { SiteChrome } from "@/components/site-chrome";
 import { AppProviders } from "@/components/app-providers";
 import "./globals.css";
+import { location, yearsExperience } from "@/constants/profile";
 import { GA_MEASUREMENT_ID } from "@/constants/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://z1p4u.github.io"),
 
   title: "Thant Zin Htet | Full Stack Developer",
-  description:
-    "Portfolio of Thant Zin Htet, a Full Stack Developer with 3+ years of experience building web applications, mobile apps, POS systems, E-commerce platforms, CMS solutions, and custom business systems using React, Next.js, React Native, Laravel, Node.js, NestJS, FastAPI, and TypeScript.",
+  description: `Portfolio of Thant Zin Htet, a Full Stack Developer based in ${location} with ${yearsExperience}+ years of experience building web applications, mobile apps, POS systems, E-commerce platforms, CMS solutions, and custom business systems using React, Next.js, React Native, Laravel, Node.js, NestJS, FastAPI, and TypeScript.`,
 
   keywords: [
     "Thant Zin Htet",
@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     "NestJS",
     "FastAPI",
     "TypeScript",
-    "Thailand Developer",
     "Vietnam Developer",
   ],
 

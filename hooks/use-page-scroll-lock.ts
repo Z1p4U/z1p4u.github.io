@@ -20,7 +20,11 @@ export function prefersReducedMotion() {
 
 export function usePageScrollLock(active: boolean, resetScroll: boolean) {
   useEffect(() => {
-    if (!active || prefersReducedMotion()) {
+    if (
+      !active ||
+      prefersReducedMotion() ||
+      (resetScroll && window.location.hash)
+    ) {
       return;
     }
 

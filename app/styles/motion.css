@@ -71,7 +71,7 @@
 .route-transition-veil {
   z-index: 90;
   pointer-events: none;
-  animation: routeVeilExit 0.72s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: routeVeilExit 0.46s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 .route-transition-label {
@@ -84,7 +84,7 @@
   letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
-  animation: routeLabelFade 0.66s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: routeLabelFade 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 body.page-motion-lock {
@@ -154,7 +154,7 @@ body:has(.route-transition-veil) {
   transform: translate3d(0, 0, 0);
   filter: blur(0);
   transition-property: opacity, transform, filter;
-  transition-duration: 420ms;
+  transition-duration: 220ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -191,7 +191,7 @@ body:has(.route-transition-veil) {
   text-align: center;
   text-rendering: optimizeLegibility;
   white-space: nowrap;
-  transition-duration: 220ms;
+  transition-duration: 55ms;
 }
 
 .home-intro-greeting[data-fading="true"] {
@@ -251,7 +251,7 @@ body:has(.route-transition-veil) {
 /* Scroll reveals and interactive elements */
 @media screen and (prefers-reduced-motion: no-preference) {
   :where([data-reveal], [data-reveal-group] > *) {
-    animation: siteFadeLift 650ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+    animation: siteFadeLift 490ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
     animation-delay: var(--reveal-delay, 0ms);
   }
 
@@ -284,7 +284,7 @@ body:has(.route-transition-veil) {
   [data-reveal]:not([data-reveal-pending]) > .h-px,
   [data-reveal-group] > :not([data-reveal-pending]) > .h-px {
     transform-origin: left center;
-    animation: siteLineGrow 0.65s ease-out backwards;
+    animation: siteLineGrow 0.49s ease-out backwards;
   }
 }
 
@@ -301,7 +301,10 @@ body:has(.route-transition-veil) {
 .site-motion-shell input:focus-visible,
 .site-motion-shell textarea:focus-visible,
 .site-motion-shell button:focus-visible,
+.site-motion-shell summary:focus-visible,
 .site-motion-shell a:focus-visible {
+  outline: 2px solid #b99aff;
+  outline-offset: 3px;
   box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.16);
 }
 

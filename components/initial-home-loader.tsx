@@ -4,10 +4,10 @@ import { type CSSProperties, useEffect, useState } from "react";
 
 const greetings = ["Hello", "မင်္ဂလာပါ", "こんにちは", "Bonjour", "Ciao"];
 
-const PROGRESS_DURATION_MS = 3000;
+const PROGRESS_DURATION_MS = 1120;
 const GREETING_STEP_MS = PROGRESS_DURATION_MS / greetings.length;
-const EXIT_DURATION_MS = 840;
-const TEXT_FADE_MS = 150;
+const EXIT_DURATION_MS = 380;
+const TEXT_FADE_MS = 55;
 type InitialHomeLoaderProps = {
   onDone: () => void;
 };

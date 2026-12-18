@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 const attributions = [
   {
     name: "Next.js",
-    description: "React framework used for routing, rendering, and deployment workflows.",
+    description:
+      "React framework used for routing, rendering, and deployment workflows.",
     href: "https://nextjs.org/",
   },
   {
@@ -22,6 +23,11 @@ const attributions = [
     name: "Tailwind CSS",
     description: "Utility-first CSS framework for styling.",
     href: "https://tailwindcss.com/",
+  },
+  {
+    name: "Three.js",
+    description: "Renders the interactive glass monogram on the homepage.",
+    href: "https://threejs.org/",
   },
   {
     name: "GSAP",
@@ -45,7 +51,8 @@ const attributions = [
   },
   {
     name: "Codex",
-    description: "AI coding assistant used for implementation support and iteration.",
+    description:
+      "AI coding assistant used for implementation support and iteration.",
     href: "https://openai.com/codex/",
   },
   {
@@ -78,7 +85,9 @@ export default function CreditsPage() {
               key={item.name}
               className="p-6 rounded-2xl border border-border/50 bg-secondary/30"
             >
-              <h2 className="text-lg font-semibold text-foreground mb-2">{item.name}</h2>
+              <h2 className="text-lg font-semibold text-foreground mb-2">
+                {item.name}
+              </h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                 {item.description}
               </p>
@@ -86,7 +95,8 @@ export default function CreditsPage() {
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-primary hover:underline"
+                aria-label={`Visit ${item.name}`}
+                className="site-text-link inline-flex min-h-11 items-center text-sm text-violet-300"
               >
                 Visit
               </Link>

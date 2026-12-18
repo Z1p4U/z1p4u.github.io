@@ -3,13 +3,13 @@ import { fallbackProjects, getFallbackProject } from "@/lib/portfolio-data";
 
 const pinnedFirst = [
   "iku-team",
-  "myat-taw-win",
-  "city-hospital-mandalay",
-  "power-nine-group",
+  "mtl-express-e-commerce",
+  "nawaratt-online-shopping",
   "zay-yar-lin-photography",
-  "india-myanmar-chamber-of-commerce",
-  "asia-beauty-paradise",
-  "royal-shambella",
+  "city-hospital-mandalay",
+  "myat-taw-win",
+  "lori-gaming-store",
+  "power-nine-group",
 ];
 
 const pinnedLast = [

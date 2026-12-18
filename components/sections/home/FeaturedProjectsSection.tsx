@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import {
   type CSSProperties,
-  type MouseEvent,
+  type PointerEvent,
   useCallback,
   useEffect,
   useRef,
@@ -58,6 +58,9 @@ function getFloatingPreviewSize(project: PortfolioProject) {
     ? { width: 320, height: 660 }
     : { width: 430, height: 410 };
 }
+
+const previewMedia =
+  "(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)";
 
 export function FeaturedProjectsSection() {
   const featuredProjects = getFeaturedPortfolioProjects();
@@ -117,9 +120,6 @@ export function FeaturedProjectsSection() {
     const previewInner = previewInnerRef.current;
     if (!preview || !cursor || !previewInner) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
     gsap.set(preview, {
       autoAlpha: 0,
       scale: 0.92,
@@ -163,12 +163,62 @@ export function FeaturedProjectsSection() {
     };
   }, []);
 
+  const hideFloatingLayers = useCallback(() => setIsHovering(false), []);
+
+  useEffect(() => {
+    if (!isHovering) return;
+
+    const media = window.matchMedia(previewMedia);
+    media.addEventListener("change", hideFloatingLayers);
+    window.addEventListener("scroll", hideFloatingLayers, { passive: true });
+    window.addEventListener("resize", hideFloatingLayers);
+    window.addEventListener("blur", hideFloatingLayers);
+    document.addEventListener("visibilitychange", hideFloatingLayers);
+
+    return () => {
+      media.removeEventListener("change", hideFloatingLayers);
+      window.removeEventListener("scroll", hideFloatingLayers);
+      window.removeEventListener("resize", hideFloatingLayers);
+      window.removeEventListener("blur", hideFloatingLayers);
+      document.removeEventListener("visibilitychange", hideFloatingLayers);
+    };
+  }, [isHovering, hideFloatingLayers]);
+
+  useEffect(() => {
+    if (!previewRef.current || !cursorRef.current) return;
+
+    const preview = gsap.to(previewRef.current, {
+      autoAlpha: isHovering ? 1 : 0,
+      scale: isHovering ? 1 : 0.94,
+      duration: isHovering ? 0.42 : 0.32,
+      ease: isHovering ? "power3.out" : "power2.out",
+    });
+    const cursor = gsap.to(cursorRef.current, {
+      autoAlpha: isHovering ? 1 : 0,
+      scale: isHovering ? 1 : 0.32,
+      duration: isHovering ? 0.34 : 0.26,
+      ease: isHovering ? "back.out(1.7)" : "power2.out",
+    });
+
+    // Cancel only the visibility animations. Pointer tracking uses its own tweens.
+    return () => {
+      preview.kill();
+      cursor.kill();
+    };
+  }, [isHovering]);
+
   const moveFloatingLayers = (
-    event: MouseEvent<HTMLElement>,
-    projectIndex = activeIndex,
+    event: PointerEvent<HTMLElement>,
+    projectIndex: number,
   ) => {
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || event.pointerType === "touch") return;
+
+    if (!isHovering) {
+      if (!window.matchMedia(previewMedia).matches) return;
+      setIsHovering(true);
+    }
+    if (projectIndex !== activeIndex) setActiveIndex(projectIndex);
 
     const rect = section.getBoundingClientRect();
     const x = event.clientX - rect.left;
@@ -176,7 +226,7 @@ export function FeaturedProjectsSection() {
     const { width: previewWidth, height: previewHeight } =
       getFloatingPreviewSize(featuredProjects[projectIndex]);
     const clampedX = Math.min(
-      Math.max(x - 72, previewWidth / 2),
+      Math.max(x + 60, rect.width * 0.7),
       rect.width - previewWidth / 2,
     );
     const clampedY = Math.min(
@@ -192,53 +242,12 @@ export function FeaturedProjectsSection() {
     innerYTo.current?.((y - rect.height / 2) * 0.035);
   };
 
-  const showFloatingLayers = (index: number, event: MouseEvent<HTMLElement>) => {
-    setActiveIndex(index);
-    setIsHovering(true);
-    moveFloatingLayers(event, index);
-
-    if (!previewRef.current || !cursorRef.current) return;
-
-    gsap.to(previewRef.current, {
-      autoAlpha: 1,
-      scale: 1,
-      duration: 0.42,
-      ease: "power3.out",
-    });
-    gsap.to(cursorRef.current, {
-      autoAlpha: 1,
-      scale: 1,
-      duration: 0.34,
-      ease: "back.out(1.7)",
-    });
-  };
-
-  const hideFloatingLayers = () => {
-    setIsHovering(false);
-
-    if (!previewRef.current || !cursorRef.current) return;
-
-    gsap.to(previewRef.current, {
-      autoAlpha: 0,
-      scale: 0.94,
-      duration: 0.32,
-      ease: "power2.out",
-    });
-    gsap.to(cursorRef.current, {
-      autoAlpha: 0,
-      scale: 0.32,
-      duration: 0.26,
-      ease: "power2.out",
-    });
-  };
-
   return (
-    <section id="projects" className="relative z-10 py-24 px-6 lg:px-16">
-      <div
-        ref={sectionRef}
-        onMouseLeave={hideFloatingLayers}
-        className="relative max-w-7xl mx-auto"
-      >
+    <section
+      id="projects"
+      className="relative z-10 scroll-mt-4 py-20 px-6 lg:px-16"
+    >
+      <div ref={sectionRef} className="relative max-w-7xl mx-auto">
         <div data-reveal className="flex items-end justify-between mb-16">
           <div>
             <div className="flex items-center gap-4 mb-4">
@@ -253,17 +262,17 @@ export function FeaturedProjectsSection() {
           </div>
           <Link
             href="/project"
-            className="hidden md:flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
+            className="site-text-link hidden min-h-11 items-center gap-2 text-sm text-violet-300 md:flex"
           >
             All Projects
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="size-4" />
           </Link>
         </div>
 
         <div
           ref={previewRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[1.35rem] border border-primary/20 bg-secondary/90 shadow-[0_32px_90px_rgba(0,0,0,0.45)] transition-[width,height] duration-300 md:motion-safe:block"
+          className="featured-layer invisible pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[1.35rem] border border-primary/20 bg-secondary/90 shadow-[0_32px_90px_rgba(0,0,0,0.45)] transition-[width,height] duration-300 md:motion-safe:block"
           style={{
             width: activePreviewSize.width,
             height: activePreviewSize.height,
@@ -310,7 +319,7 @@ export function FeaturedProjectsSection() {
                     unoptimized
                     sizes="430px"
                     onLoad={() => markPreviewImageLoaded(activePreviewImage)}
-                    className={`object-cover object-top transition-opacity duration-300 ${
+                    className={`object-contain transition-opacity duration-300 ${
                       isActivePreviewImageLoaded ? "opacity-90" : "opacity-0"
                     }`}
                   />
@@ -353,16 +362,23 @@ export function FeaturedProjectsSection() {
         <div
           ref={cursorRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden h-24 w-24 items-center justify-center rounded-full bg-[#4357f2] text-sm font-medium text-white shadow-[0_18px_38px_rgba(67,87,242,0.35)] md:motion-safe:flex"
+          className="featured-layer invisible pointer-events-none absolute left-0 top-0 z-30 hidden h-24 w-24 items-center justify-center rounded-full bg-primary text-sm font-medium text-white shadow-[0_18px_38px_rgba(124,58,237,0.35)] md:motion-safe:flex"
         >
           View
         </div>
 
-        <div data-reveal-group className="relative flex flex-col">
+        <div
+          data-reveal-group
+          className="relative flex flex-col"
+          onPointerLeave={hideFloatingLayers}
+          onPointerCancel={hideFloatingLayers}
+          onFocus={hideFloatingLayers}
+          onBlur={hideFloatingLayers}
+        >
           {featuredProjects.map((project, i) => {
             const isDimmed = isHovering && activeIndex !== i;
             const preview = getProjectPreview(project, i);
-            const projectClassName = `group/project relative -mx-6 overflow-hidden border-t border-border/30 px-6 py-7 transition-all duration-700 last:border-b md:py-9 ${
+            const projectClassName = `group/project featured-row relative -mx-6 overflow-hidden border-t border-border/30 px-6 py-7 transition-all duration-700 last:border-b md:py-9 ${
               isDimmed ? "opacity-45" : "opacity-100"
             }`;
             const projectStyle = {
@@ -378,16 +394,32 @@ export function FeaturedProjectsSection() {
                   }}
                 />
 
-                <div className="relative z-10 grid gap-5 md:grid-cols-[110px_minmax(0,1fr)_minmax(210px,300px)_32px] md:items-center">
+                {project.image_url && (
+                  <div
+                    className={`featured-thumbnail relative overflow-hidden rounded-xl bg-secondary/80 ${isMobileProject(project) ? "aspect-[5/4]" : "aspect-[2.3/1]"}`}
+                  >
+                    <Image
+                      src={project.image_url}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="(min-width: 768px) 320px, 90vw"
+                      className="object-contain"
+                    />
+                  </div>
+                )}
+                <div className="relative z-10 grid gap-4 md:grid-cols-[80px_minmax(0,1fr)_minmax(170px,24%)_32px] md:items-center lg:grid-cols-[110px_minmax(0,1fr)_minmax(210px,26%)_32px]">
                   <div className="flex items-center gap-4 text-xs font-mono">
-                    <span className="text-primary">
+                    <span className="text-violet-300">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-muted-foreground">{project.year}</span>
+                    <span className="text-muted-foreground">
+                      {project.year}
+                    </span>
                   </div>
 
                   <div>
-                    <h3 className="text-3xl font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover/project:text-[var(--project-accent)] md:text-5xl">
+                    <h3 className="text-2xl font-semibold tracking-tight text-foreground transition-colors duration-500 group-hover/project:text-[var(--project-accent)] group-focus-visible/project:text-[var(--project-accent)] md:text-3xl lg:text-4xl xl:text-5xl">
                       {project.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:hidden">
@@ -411,7 +443,14 @@ export function FeaturedProjectsSection() {
                     </div>
                   </div>
 
-                  <ArrowUpRight className="hidden h-5 w-5 -rotate-45 text-muted-foreground transition-all duration-500 group-hover/project:rotate-0 group-hover/project:text-[var(--project-accent)] md:block" />
+                  <span className="featured-action flex items-center gap-2 text-sm font-medium text-violet-300">
+                    <span className="md:sr-only">
+                      {project.linkKind === "android"
+                        ? "Google Play"
+                        : "Visit Website"}
+                    </span>
+                    <ArrowUpRight className="size-5 shrink-0 transition-all duration-500 group-hover/project:text-[var(--project-accent)]" />
+                  </span>
                 </div>
               </>
             );
@@ -420,8 +459,7 @@ export function FeaturedProjectsSection() {
               <ProjectLink
                 key={project.slug}
                 project={project}
-                onMouseEnter={(event) => showFloatingLayers(i, event)}
-                onMouseMove={(event) => moveFloatingLayers(event, i)}
+                onPointerMove={(event) => moveFloatingLayers(event, i)}
                 className={projectClassName}
                 style={projectStyle}
               >
@@ -433,7 +471,7 @@ export function FeaturedProjectsSection() {
 
         <Link
           href="/project"
-          className="mt-8 md:hidden flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+          className="site-text-link mt-8 flex min-h-11 items-center justify-center gap-2 text-sm text-violet-300 md:hidden"
         >
           View All Projects
           <ArrowRight className="w-4 h-4" />

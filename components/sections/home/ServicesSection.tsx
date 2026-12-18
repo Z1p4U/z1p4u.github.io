@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import {
   ArrowRight,
+  Plus,
   Code2,
   Monitor,
   ShoppingCart,
@@ -14,82 +18,102 @@ const services = [
     icon: Monitor,
     title: "Company Portfolios",
     description:
-      "Business websites that showcase your brand and services with clean, maintainable code.",
+      "Show your services, past work and client stories on a fast site your team can update.",
   },
   {
     icon: ShoppingCart,
     title: "E-Commerce Platforms",
     description:
-      "Online stores with catalog, checkout flow, payment integration, and admin management.",
+      "Give customers a simple path from browsing products to checkout, and manage orders and payments in one place.",
   },
   {
     icon: Server,
     title: "POS Systems",
     description:
-      "In-house POS solutions with inventory tracking, sales reporting, and staff workflows.",
+      "Record sales, track inventory and see daily reports across your stores.",
   },
   {
     icon: Code2,
     title: "Custom Web Apps",
     description:
-      "Full-stack applications built around your business process, reporting, and operations.",
+      "Replace repetitive spreadsheet work with dashboards, approval flows and reports built around your team.",
   },
   {
     icon: Smartphone,
     title: "Mobile Apps",
     description:
-      "React Native apps for Android/iOS with practical UX and API-connected functionality.",
+      "Reach customers on iOS and Android with a React Native app connected to your existing systems.",
   },
   {
     icon: Wrench,
     title: "WordPress Development",
     description:
-      "WordPress CMS builds with ACF, custom themes, performance improvements, and maintenance.",
+      "Publish pages without editing code using a custom WordPress theme and flexible fields.",
   },
 ];
 
 export function ServicesSection() {
+  const [active, setActive] = useState<number | null>(0);
+
   return (
-    <section id="services" className="relative z-10 py-24 px-6 lg:px-16">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="relative z-10 scroll-mt-20 pt-10 pb-20 px-6 lg:px-16 lg:pb-24"
+    >
+      <div className="mx-auto max-w-7xl">
         <div data-reveal className="flex items-center gap-4 mb-4">
           <div className="h-px w-12 bg-primary" />
-          <span className="text-xs font-mono tracking-[0.3em] text-primary uppercase">
+          <span className="text-xs font-mono tracking-[0.3em] text-violet-400 uppercase">
             Services
           </span>
         </div>
-        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-foreground text-balance">
-            {"What I can build"}
-            <br />
-            {"for you."}
+        <div
+          data-reveal
+          className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 md:mb-11"
+        >
+          <h2 id="services-heading" className="font-bold tracking-tight">
+            What I can build for you.
           </h2>
           <Link
             href="/service"
-            className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 group"
+            className="site-text-link flex min-h-11 items-center gap-2 text-sm text-violet-300"
           >
             View all services
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="size-4" />
           </Link>
         </div>
-
-        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/30 rounded-xl overflow-hidden">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="bg-background p-8 group hover:bg-secondary/30 transition-all duration-300"
-            >
-              <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 text-primary mb-5 group-hover:bg-primary/20 transition-colors">
-                <service.icon className="w-5 h-5" />
+        <div data-reveal-group className="service-list">
+          {services.map((service, index) => {
+            const open = active === index;
+            const id = `service-${index}`;
+            return (
+              <div
+                key={service.title}
+                className="service-item"
+                data-open={open}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    className="service-toggle site-ghost-button"
+                    aria-expanded={open}
+                    aria-controls={id}
+                    onClick={() => setActive(open ? null : index)}
+                  >
+                    <service.icon className="service-icon" aria-hidden />
+                    {service.title}
+                    <Plus className="service-plus" aria-hidden />
+                  </button>
+                </h3>
+                <div id={id} aria-hidden={!open} className="service-panel">
+                  <div>
+                    <p>{service.description}</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {service.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

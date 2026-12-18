@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { InitialHomeLoader } from "@/components/initial-home-loader";
 import { routeLabels } from "@/constants/site";
@@ -35,22 +34,14 @@ export function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname();
   const label = getRouteLabel(pathname);
   const previousPathnameRef = useRef(pathname);
-  const [isHydrated, setIsHydrated] = useState(false);
   const [showIntro, setShowIntro] = useState(pathname === "/");
   const [showTransition, setShowTransition] = useState(false);
   const isMotionBlocking = showIntro || showTransition;
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setIsHydrated(true);
-      if (prefersReducedMotion()) {
-        setShowIntro(false);
-      }
-    });
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-    };
+    if (!prefersReducedMotion()) return;
+    const frame = window.requestAnimationFrame(() => setShowIntro(false));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   usePageScrollLock(isMotionBlocking, showIntro && pathname === "/");
@@ -71,7 +62,7 @@ export function PageTransition({ children }: PageTransitionProps) {
     }, 0);
     const endTimer = window.setTimeout(() => {
       setShowTransition(false);
-    }, 760);
+    }, 470);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -97,8 +88,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
   return (
     <>
-      {isMotionBlocking &&
-        (isHydrated ? createPortal(overlay, document.body) : overlay)}
+      {isMotionBlocking && overlay}
       <div key={`page-frame-${pathname}`} className="page-transition-frame">
         {children}
       </div>

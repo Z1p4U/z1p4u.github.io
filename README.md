@@ -8,7 +8,7 @@ Personal portfolio website showcasing my projects, skills, and professional expe
 
 ## About
 
-Full Stack Developer with 3+ years of experience building:
+Full Stack Developer based in Vietnam with 4+ years of experience building
 
 - Web Applications
 - Mobile Applications

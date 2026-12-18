@@ -1,0 +1,46 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export function GlassMark() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    async function syncMotion() {
+      if (motion.matches) {
+        stop?.();
+        stop = undefined;
+        return;
+      }
+      if (!element || stop) return;
+      try {
+        const { startScene } = await import("./glass-scene");
+        if (disposed || stop || motion.matches) return;
+        stop = startScene(element);
+      } catch {
+        // The static render stays visible if WebGL or the chunk is unavailable.
+      }
+    }
+
+    void syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => {
+      disposed = true;
+      motion.removeEventListener("change", syncMotion);
+      stop?.();
+    };
+  }, []);
+
+  return (
+    <div className="glass-mark" aria-hidden="true">
+      <canvas ref={canvas} />
+    </div>
+  );
+}

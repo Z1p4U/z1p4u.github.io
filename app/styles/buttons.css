@@ -1,103 +1,125 @@
+a.site-text-link {
+  --link-hover: #9b71ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.site-text-link {
+    transition: color 260ms ease-in-out;
+  }
+}
+
+@media (hover: hover) {
+  a.site-text-link:hover {
+    color: var(--link-hover);
+  }
+}
+
+a.site-text-link:is(:active, :focus-visible) {
+  color: var(--link-hover);
+}
+
+/* The same cursor-centred circle fills quiet controls and clears solid ones.
+   Only the background layer changes. The border and label stay visible. */
+@property --button-radius {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 .site-outline-button,
-.site-filled-button {
-  --outline-x: 50%;
-  --outline-y: 100%;
+.site-filled-button,
+.site-ghost-button {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.24s,
+    border-color 0.24s,
+    box-shadow 0.24s;
+}
+.site-outline-button,
+.site-filled-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  border: 1px solid #484659;
+  color: var(--foreground);
 }
-
-.site-outline-button {
-  background-color: rgba(6, 6, 14, 0.42);
-  transition:
-    color 0.4s ease,
-    border-color 0.4s ease,
-    background-color 0.4s ease,
-    filter 0.4s ease,
-    box-shadow 0.4s ease,
-    text-shadow 0.4s ease,
-    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+.site-filled-button {
+  --button-rest: var(--primary);
+  --button-hover: transparent;
+  color: white;
+  border-color: var(--primary);
 }
-
-.site-outline-button[data-contrast="light"]:not(:hover) {
+.site-outline-button[data-nav-color="hireMe"] {
+  color: white;
+  border-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+.site-outline-button[data-contrast="light"] {
   color: #000;
-  background-color: rgba(255, 255, 255, 0.42);
-  border-color: rgba(6, 6, 14, 0.32);
+  background-color: rgb(255 255 255 / 0.42);
 }
-
-.site-outline-button[data-contrast="dark"]:not(:hover) {
-  color: #fff;
-  background-color: rgba(6, 6, 14, 0.42);
-  border-color: rgba(255, 255, 255, 0.32);
+.mobile-trigger,
+.menu-close {
+  isolation: isolate;
 }
-
-.site-outline-button::before,
-.site-filled-button::before {
+.mobile-trigger[data-floating="true"],
+.menu-close {
+  --button-hover: #5623bb;
+}
+.mobile-trigger::after,
+.menu-close::after,
+:is(.site-filled-button, .site-outline-button, .site-ghost-button)::before {
   content: "";
   position: absolute;
-  left: var(--outline-x);
-  top: var(--outline-y);
-  z-index: 0;
-  width: 220%;
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: var(--primary);
-  transform: translate(-50%, -50%) scale(0);
-  transform-origin: center;
-  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: -1;
+  background: radial-gradient(
+    circle farthest-corner at var(--outline-x, 50%) var(--outline-y, 100%),
+    var(--button-hover, var(--primary)) calc(var(--button-radius, 0%) - 1px),
+    var(--button-rest, transparent) var(--button-radius, 0%)
+  );
+  transition: --button-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.site-outline-button:hover {
-  border-color: rgba(255, 255, 255, 0.38) !important;
-  color: white !important;
-  filter: grayscale(0);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 14px rgba(124, 58, 237, 0.34),
-    0 10px 26px rgba(124, 58, 237, 0.22);
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.42);
+.menu-close::before {
+  z-index: -2;
 }
-
-.site-outline-button:hover::before,
-.site-filled-button:hover::before {
-  transform: translate(-50%, -50%) scale(1);
+@media (hover: hover) {
+  :is(.site-filled-button, .site-outline-button, .site-ghost-button):not(
+      :disabled
+    ):hover {
+    color: white;
+    border-color: #a584ff;
+  }
+  :is(.site-filled-button, .site-outline-button, .site-ghost-button):not(
+      :disabled
+    ):hover::before,
+  :is(.menu-close, .mobile-trigger):hover::after {
+    --button-radius: 101%;
+  }
 }
-
-.site-outline-button > *,
-.site-filled-button > * {
-  position: relative;
-  z-index: 1;
+:is(.site-filled-button, .site-outline-button, .site-ghost-button):not(
+    :disabled
+  ):is(:active, :focus-visible)::before {
+  --button-radius: 101%;
 }
-
-.site-outline-button svg,
-.site-filled-button svg {
-  color: currentColor;
-  transition: color 0.4s ease;
+:is(.site-filled-button, .site-outline-button, .site-ghost-button):is(
+  :active,
+  :focus-visible
+) {
+  color: white;
+  border-color: #b99aff;
 }
-
-.site-filled-button {
-  border: 1px solid var(--primary);
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  transition:
-    color 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease,
-    text-shadow 0.4s ease,
-    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+:is(.site-filled-button, .site-outline-button, .site-ghost-button):disabled {
+  cursor: not-allowed;
 }
-.site-filled-button::before {
-  background: rgba(6, 6, 14, 0.96);
-}
-
-.site-filled-button:hover {
-  color: var(--foreground);
-  border-color: rgba(124, 58, 237, 0.38);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.035),
-    0 10px 26px rgba(0, 0, 0, 0.18);
-  text-shadow: none;
+@media (prefers-reduced-motion: reduce) {
+  :is(.site-filled-button, .site-outline-button, .site-ghost-button)::before,
+  :is(.menu-close, .mobile-trigger)::after {
+    transition: none;
+  }
 }

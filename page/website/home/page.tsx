@@ -1,3 +1,4 @@
+import { ExperienceSection } from "@/components/sections/home/ExperienceSection";
 import { HeroSection } from "@/components/sections/home/HeroSection";
 import { SkillsSection } from "@/components/sections/home/SkillsSection";
 import { FeaturedProjectsSection } from "@/components/sections/home/FeaturedProjectsSection";
@@ -8,9 +9,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <SkillsSection />
       <FeaturedProjectsSection />
       <ServicesSection />
+      <SkillsSection />
+      <ExperienceSection />
       <ContactSection />
     </>
   );

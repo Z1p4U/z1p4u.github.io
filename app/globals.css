@@ -5,6 +5,7 @@
 @import "./styles/motion.css";
 @import "./styles/navigation.css";
 @import "./styles/buttons.css";
+@import "./styles/home.css";
 
 @custom-variant dark (&:is(.dark *));
 

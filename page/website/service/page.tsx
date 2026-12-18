@@ -11,6 +11,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import Link from "next/link";
+import { yearsExperience } from "@/constants/profile";
 
 export const metadata: Metadata = {
   title: "Services | Thant Zin Htet",
@@ -152,20 +153,29 @@ export default function ServicesPage() {
         </div>
 
         <div data-reveal-group className="grid md:grid-cols-3 gap-4 mb-12">
-          <div className="group relative overflow-hidden p-4 rounded-xl border border-border/50 bg-secondary/30 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/45 hover:shadow-[0_18px_45px_rgba(124,58,237,0.12)]">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <p className="text-lg font-semibold text-primary">3+ Years</p>
-            <p className="text-sm text-muted-foreground">Full-stack development experience</p>
+          <div className="p-4 rounded-xl border border-border/50 bg-secondary/30">
+            <p className="text-lg font-semibold text-primary">
+              {yearsExperience}+ Years
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Full-stack development experience
+            </p>
           </div>
-          <div className="group relative overflow-hidden p-4 rounded-xl border border-border/50 bg-secondary/30 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/45 hover:shadow-[0_18px_45px_rgba(124,58,237,0.12)]">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <p className="text-lg font-semibold text-primary">React + Laravel</p>
-            <p className="text-sm text-muted-foreground">Production apps and REST APIs</p>
+          <div className="p-4 rounded-xl border border-border/50 bg-secondary/30">
+            <p className="text-lg font-semibold text-primary">
+              React + Laravel
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Production apps and REST APIs
+            </p>
           </div>
-          <div className="group relative overflow-hidden p-4 rounded-xl border border-border/50 bg-secondary/30 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/45 hover:shadow-[0_18px_45px_rgba(124,58,237,0.12)]">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <p className="text-lg font-semibold text-primary">WordPress + ACF</p>
-            <p className="text-sm text-muted-foreground">CMS delivery and deployment support</p>
+          <div className="p-4 rounded-xl border border-border/50 bg-secondary/30">
+            <p className="text-lg font-semibold text-primary">
+              WordPress + ACF
+            </p>
+            <p className="text-sm text-muted-foreground">
+              CMS delivery and deployment support
+            </p>
           </div>
         </div>
 
@@ -173,7 +183,7 @@ export default function ServicesPage() {
           {services.map((service) => (
             <article
               key={service.title}
-              className="group relative overflow-hidden p-7 rounded-2xl border border-border/50 bg-secondary/30 hover:border-primary/40 transition-all duration-300"
+              className="group relative flex flex-col overflow-hidden p-7 pb-4 rounded-2xl border border-border/50 bg-secondary/30 hover:border-violet-400/50 focus-within:border-violet-400 transition-colors"
             >
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
 
@@ -181,7 +191,7 @@ export default function ServicesPage() {
                 <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
                   <service.icon className="w-5 h-5" />
                 </div>
-                <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                <h2 className="text-xl font-bold text-foreground group-hover:text-violet-300 transition-colors">
                   {service.title}
                 </h2>
               </div>
@@ -215,6 +225,18 @@ export default function ServicesPage() {
                   </span>
                 ))}
               </div>
+              <div className="mt-auto pt-5">
+                <Link
+                  href={{
+                    pathname: "/contact",
+                    query: { service: service.title },
+                  }}
+                  aria-label={`Discuss ${service.title}`}
+                  className="site-text-link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-violet-300 after:absolute after:inset-0"
+                >
+                  Discuss this service <ArrowRight className="size-4" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -228,11 +250,14 @@ export default function ServicesPage() {
               How I Work
             </h2>
           </div>
-          <div data-reveal-group className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            data-reveal-group
+            className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {process.map((item) => (
               <div
                 key={item.step}
-                className="relative p-6 rounded-2xl border border-border/50 bg-secondary/30 hover:border-primary/30 transition-all duration-300"
+                className="relative p-6 rounded-2xl border border-border/50 bg-secondary/30"
               >
                 <div className="w-14 h-14 rounded-full border border-primary/30 bg-primary/10 text-primary font-mono text-lg flex items-center justify-center mb-4">
                   {item.step}
@@ -248,7 +273,10 @@ export default function ServicesPage() {
           </div>
         </div>
 
-        <div data-reveal className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
+        <div
+          data-reveal
+          className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5"
+        >
           <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-3 text-balance">
             Have a Project in Mind?
@@ -260,7 +288,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
+            className="site-filled-button min-h-11 gap-2 px-5 font-medium rounded-full"
           >
             {"Let's Talk"}
             <ArrowRight className="w-4 h-4" />

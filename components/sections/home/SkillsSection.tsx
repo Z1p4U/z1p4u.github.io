@@ -1,98 +1,167 @@
-import {
-  Code2,
-  Smartphone,
-  Server,
-  ShoppingCart,
-  Database,
-  Globe,
-} from "lucide-react";
+"use client";
 
-const skills = [
+import { useState, type CSSProperties } from "react";
+import { SlidersHorizontal } from "lucide-react";
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
+  SiHtml5,
+  SiCss,
+  SiExpo,
+  SiLaravel,
+  SiNodedotjs,
+  SiDotnet,
+  SiWordpress,
+  SiWoo,
+  SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiFirebase,
+  SiGit,
+  SiDocker,
+} from "react-icons/si";
+
+const groups = [
   {
-    icon: Code2,
-    title: "Frontend Development",
-    description:
-      "Building beautiful, responsive, and highly performant user interfaces with modern frameworks and type-safe code.",
-    techs: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5/CSS3"],
+    label: "Frontend",
+    tools: [
+      { name: "React", icon: SiReact, color: "#61dafb" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#f4f4f5" },
+      { name: "TypeScript", icon: SiTypescript, color: "#5097ef" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38bdf8" },
+      { name: "HTML5", icon: SiHtml5, color: "#f36b44" },
+      { name: "CSS3", icon: SiCss, color: "#a77af8" },
+    ],
   },
   {
-    icon: Server,
-    title: "Backend Development",
-    description:
-      "Designing robust server-side architectures, scalable database schemas, and secure, RESTful APIs.",
-    techs: ["Node.js", "Laravel", "C#/.NET"],
+    label: "Mobile",
+    tools: [
+      { name: "React Native", icon: SiReact, color: "#60d7f9" },
+      { name: "Expo", icon: SiExpo, color: "#f4f4f5" },
+    ],
   },
   {
-    icon: Smartphone,
-    title: "Mobile Development",
-    description:
-      "Developing seamless, cross-platform mobile applications with native-like performance and custom device features.",
-    techs: ["React Native", "Expo"],
+    label: "Backend",
+    tools: [
+      { name: "Laravel", icon: SiLaravel, color: "#ff584f" },
+      { name: "Node.js", icon: SiNodedotjs, color: "#80cb64" },
+      { name: "C# / .NET", icon: SiDotnet, color: "#af8cff" },
+    ],
   },
   {
-    icon: ShoppingCart,
-    title: "E-Commerce Solutions",
-    description:
-      "Crafting high-converting online shops using custom full-stack solutions or headless architectures, alongside tailored CMS configurations.",
-    techs: ["Laravel + React", "Node.js + Next.js", "WooCommerce"],
+    label: "CMS",
+    tools: [
+      { name: "WordPress", icon: SiWordpress, color: "#63b4e4" },
+      { name: "ACF", icon: SlidersHorizontal, color: "#50c5ee" },
+      { name: "WooCommerce", icon: SiWoo, color: "#ae88ef" },
+    ],
   },
   {
-    icon: Database,
-    title: "Database & DevOps",
-    description:
-      "Managing relational and non-relational data structures while ensuring smooth deployment and version control workflows.",
-    techs: ["MySQL", "PostgreSQL", "MongoDB", "Firebase", "Git", "Docker"],
-  },
-  {
-    icon: Globe,
-    title: "WordPress & CMS",
-    description:
-      "Custom themes, plugins, and full WordPress site development. Fast, SEO-friendly, and easy to manage.",
-    techs: ["WordPress", "ACF", "Custom Themes"],
+    label: "Data & tools",
+    tools: [
+      { name: "MySQL", icon: SiMysql, color: "#71b7d6" },
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#77acd9" },
+      { name: "MongoDB", icon: SiMongodb, color: "#5cc16e" },
+      { name: "Firebase", icon: SiFirebase, color: "#ffb33a" },
+      { name: "Git", icon: SiGit, color: "#f66c51" },
+      { name: "Docker", icon: SiDocker, color: "#49aeff" },
+    ],
   },
 ];
+const categories = ["All", ...groups.map((group) => group.label)];
+const tools = groups.flatMap((group) =>
+  group.tools.map((tool) => ({ ...tool, group: group.label })),
+);
 
 export function SkillsSection() {
+  const [selected, setSelected] = useState("All");
+  const visible =
+    selected === "All"
+      ? tools
+      : tools.filter((tool) => tool.group === selected);
+
   return (
-    <section id="skills" className="relative z-10 py-24 px-6 lg:px-16">
-      <div className="max-w-7xl mx-auto">
-        <div data-reveal className="flex items-center gap-4 mb-4">
+    <section
+      id="skills"
+      className="relative z-10 scroll-mt-16 px-6 py-16 lg:px-16 lg:py-24"
+      aria-labelledby="skills-heading"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div data-reveal className="mb-4 flex items-center gap-4">
           <div className="h-px w-12 bg-primary" />
-          <span className="text-xs font-mono tracking-[0.3em] text-primary uppercase">
-            Skills
+          <span className="text-xs font-mono tracking-[.3em] text-violet-400 uppercase">
+            Tech stack
           </span>
         </div>
-        <h2 data-reveal className="text-3xl md:text-5xl font-bold text-foreground mb-16 text-balance">
-          {"My Tech Stack"}
-        </h2>
-
-        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skills.map((skill) => (
-            <div
-              key={skill.title}
-              className="group relative rounded-2xl border border-border/40 bg-secondary/20 p-7 transition-all duration-300 hover:border-primary/20 hover:bg-secondary/25"
-            >
-              <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 text-primary mb-5 group-hover:bg-primary/15 transition-colors">
-                <skill.icon className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2 transition-colors group-hover:text-foreground">
-                {skill.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                {skill.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {skill.techs.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-muted text-muted-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div
+          data-reveal
+          className="mb-8 flex flex-wrap items-center justify-between gap-6 lg:mb-11"
+        >
+          <h2
+            id="skills-heading"
+            className="text-3xl font-bold tracking-tight md:text-5xl"
+          >
+            Tools I use
+          </h2>
+          <div
+            role="group"
+            aria-label="Filter technologies"
+            className="tech-filters"
+          >
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-controls="tech-list"
+                aria-pressed={selected === category}
+                onClick={() => setSelected(category)}
+                className={
+                  selected === category
+                    ? "site-filled-button"
+                    : "site-ghost-button"
+                }
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div data-reveal>
+          <p role="status" className="sr-only">
+            {visible.length} tools shown
+          </p>
+          <ul
+            id="tech-list"
+            className="tech-grid"
+            data-filtered={selected !== "All"}
+          >
+            {visible.map(({ name, icon: Icon, color }, index) => (
+              <li
+                key={name}
+                style={
+                  {
+                    "--brand": color,
+                    "--stagger": `${index * 20}ms`,
+                  } as CSSProperties
+                }
+              >
+                <Icon aria-hidden />
+                <span>
+                  {name === "WooCommerce" ? (
+                    <>
+                      Woo
+                      <wbr />
+                      Commerce
+                    </>
+                  ) : (
+                    name
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

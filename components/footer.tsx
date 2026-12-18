@@ -4,9 +4,9 @@ import { Github, Mail, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MagnetBtn from "@/components/global/MagnetBtn";
+import { location } from "@/constants/profile";
 import { footerLinks } from "@/constants/site";
 import { cn } from "@/lib/utils";
-import { setOutlineButtonPosition } from "@/lib/outline-button";
 
 const socialLinks = [
   { href: "https://github.com/Z1p4U", icon: Github, label: "GitHub" },
@@ -32,7 +32,7 @@ export function Footer() {
               Full-Stack Web Developer
             </p>
             <p className="text-xs text-muted-foreground/80">
-              Bangkok, Thailand · Freelance & Part-time
+              {location} · Freelance & Part-time
             </p>
           </div>
 
@@ -72,9 +72,7 @@ export function Footer() {
                     social.href.startsWith("http") ? "noreferrer" : undefined
                   }
                   aria-label={social.label}
-                  className="site-outline-button inline-flex items-center gap-2 px-3 py-2 rounded-full border border-border/60 bg-background/40 text-muted-foreground"
-                  onPointerEnter={setOutlineButtonPosition}
-                  onPointerMove={setOutlineButtonPosition}
+                  className="site-outline-button inline-flex items-center gap-2 px-3 min-h-11 rounded-full border border-border/60 bg-background/40 text-muted-foreground"
                 >
                   <social.icon className="w-4 h-4" />
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -88,8 +86,8 @@ export function Footer() {
           <p className="text-[11px] font-mono text-muted-foreground/70 text-right">
             <span>Designed And Implemented By </span>
             <span className="text-foreground/90">Thant Zin Htet</span>
-            <span> | © 2023 | </span>
-            <Link href="/credits" className="text-primary hover:underline">
+            <span> | © 2023–{new Date().getFullYear()} | </span>
+            <Link href="/credits" className="site-text-link text-violet-300">
               Credits &amp; Attributions
             </Link>
           </p>

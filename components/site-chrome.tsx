@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { trackButtonPointer } from "@/lib/outline-button";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { GoogleAnalyticsPageView } from "@/components/google-analytics-page-view";
@@ -13,6 +15,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isDashboard = pathname?.startsWith("/dashboard");
   useSectionReveals(pathname);
+  useEffect(() => {
+    if (!isDashboard) return trackButtonPointer();
+  }, [isDashboard]);
 
   if (isDashboard) {
     return <>{children}</>;

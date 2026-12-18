@@ -13,15 +13,9 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import axiosInstance from "@/constants/axios";
+import { location, phoneNumbers } from "@/constants/profile";
 import { endpoints } from "@/constants/endpoints";
 
 const contactInfo = [
@@ -34,13 +28,13 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+95 979 164 3043 / +84 39 975 4064",
-    href: "tel:+84399754064",
+    value: null,
+    href: null,
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Bangkok, Thailand (Remote)",
+    value: `${location} (Remote)`,
     href: null,
   },
   {
@@ -77,11 +71,15 @@ export default function ContactPage() {
   const [sendError, setSendError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("sent")) {
-      return;
-    }
-
-    const frame = window.requestAnimationFrame(() => setSubmitted(true));
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get("service")?.slice(0, 100);
+    const frame = window.requestAnimationFrame(() => {
+      if (params.has("sent")) setSubmitted(true);
+      if (service)
+        setFormState((current) =>
+          current.subject ? current : { ...current, subject: service },
+        );
+    });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -137,7 +135,10 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div data-reveal-group className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          data-reveal-group
+          className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        >
           {contactInfo.map((info) => (
             <div
               key={info.label}
@@ -151,10 +152,22 @@ export default function ContactPage() {
                   {info.label}
                 </span>
               </div>
-              {info.href ? (
+              {info.icon === Phone ? (
+                <div className="flex flex-wrap gap-x-4">
+                  {phoneNumbers.map(({ number, href }) => (
+                    <a
+                      key={number}
+                      className="site-text-link inline-flex min-h-11 items-center text-sm font-medium"
+                      href={href}
+                    >
+                      {number}
+                    </a>
+                  ))}
+                </div>
+              ) : info.href ? (
                 <a
                   href={info.href}
-                  className="break-words text-sm font-medium text-foreground transition-colors hover:text-primary"
+                  className="site-text-link break-words text-sm font-medium text-foreground"
                 >
                   {info.value}
                 </a>
@@ -169,7 +182,10 @@ export default function ContactPage() {
 
         <div className="grid items-start gap-6 lg:grid-cols-5">
           {/* Contact Form */}
-          <div data-reveal className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3">
+          <div
+            data-reveal
+            className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3"
+          >
             {submitted ? (
               <Card className="border-primary/30 bg-primary/5 shadow-none">
                 <CardHeader className="items-center text-center">
@@ -188,17 +204,14 @@ export default function ContactPage() {
                     type="button"
                     variant="outline"
                     onClick={resetForm}
-                    className="border-primary/40 text-primary hover:bg-primary/10 hover:text-primary rounded-full"
+                    className="site-outline-button min-h-11 rounded-full"
                   >
                     Send Another Message
                   </Button>
                 </CardContent>
               </Card>
             ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="flex flex-col gap-6"
-              >
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="name">Name</Label>
@@ -249,28 +262,23 @@ export default function ContactPage() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <Label htmlFor="budget">Budget Range</Label>
-                    <Select
-                      value={formState.budget || undefined}
-                      onValueChange={(value) =>
-                        setFormState({ ...formState, budget: value })
+                    <Label htmlFor="budget">Budget Range (optional)</Label>
+                    <select
+                      id="budget"
+                      name="budget"
+                      className="h-11 w-full rounded-md border border-border/50 bg-secondary/20 px-3 text-base [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-violet-300 sm:text-sm"
+                      value={formState.budget}
+                      onChange={(e) =>
+                        setFormState({ ...formState, budget: e.target.value })
                       }
                     >
-                      <SelectTrigger
-                        id="budget"
-                        name="budget"
-                        className="w-full h-11 bg-secondary/20 border-border/50 focus-visible:border-primary/50"
-                      >
-                        <SelectValue placeholder="Select budget" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {budgetRanges.map((range) => (
-                          <SelectItem key={range.value} value={range.value}>
-                            {range.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      <option value="">Select budget</option>
+                      {budgetRanges.map((range) => (
+                        <option key={range.value} value={range.value}>
+                          {range.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
@@ -299,7 +307,7 @@ export default function ContactPage() {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  className="w-full sm:w-auto h-11 px-8 rounded-full"
+                  className="site-filled-button w-full sm:w-auto h-11 px-5 rounded-full"
                 >
                   {isSending ? "Sending..." : "Send Message"}
                   <Send className="w-4 h-4" />
@@ -316,7 +324,7 @@ export default function ContactPage() {
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Prefer direct communication? Share your brief, timeline, and
-                expected budget range. I am currently based in Bangkok and
+                expected budget range. I am currently based in {location} and
                 available for freelance and part-time project work.
               </p>
             </div>
@@ -332,7 +340,7 @@ export default function ContactPage() {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
-                    className="flex items-center justify-center w-11 h-11 rounded-full border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-200"
+                    className="site-outline-button w-11 h-11 rounded-full"
                   >
                     <social.icon className="w-5 h-5" />
                   </a>

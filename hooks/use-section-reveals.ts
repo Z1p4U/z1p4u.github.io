@@ -11,10 +11,11 @@ export function useSectionReveals(pathname: string) {
     if (
       !("IntersectionObserver" in window) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+    )
+      return;
 
-    // On navigation the existing page cover starts sliding away after 350ms.
-    let entranceDelay = previousPath.current === pathname ? 0 : 380;
+    // On navigation the existing page cover starts sliding away after 220ms.
+    let entranceDelay = previousPath.current === pathname ? 0 : 230;
     previousPath.current = pathname;
 
     const observer = new IntersectionObserver((entries) => {

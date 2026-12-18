@@ -1,42 +1,20 @@
 import type { Metadata } from "next"
-import { Briefcase, Code2, Heart, Smartphone } from "lucide-react"
+import Image from "next/image"
+import { Briefcase, Code2, Heart, Laptop, Smartphone } from "lucide-react"
+import { timeline } from "@/constants/experience"
+import { location, yearsExperience } from "@/constants/profile"
+
+const companyIcons: Record<string, typeof Briefcase> = {
+  Freelance: Smartphone,
+  Innoscript: Laptop,
+  "Yolo Digital Myanmar": Code2,
+}
 
 export const metadata: Metadata = {
   title: "About | Thant Zin Htet",
   description:
     "Learn more about Thant Zin Htet - full-stack web developer experienced in React, Next.js, React Native, Laravel, and Node.js.",
 }
-
-const timeline = [
-  {
-    year: "Jan 2026 - Present",
-    title: "Full-Stack Web Developer · Ravus Law Firm",
-    description:
-      "Working on internal and client-facing web systems while maintaining production-grade code quality and delivery.",
-    icon: Briefcase,
-  },
-  {
-    year: "2023 - Present",
-    title: "Freelance Full-Stack & Mobile Developer",
-    description:
-      "Delivering web and mobile projects for clients using React/Next.js, React Native, Laravel, and Node.js.",
-    icon: Smartphone,
-  },
-  {
-    year: "2023 - 2025",
-    title: "Full-Stack Web Developer · Netscriper Co., Ltd.",
-    description:
-      "Built React + Laravel applications, REST APIs, WordPress CMS solutions with ACF, and handled deployment on cPanel and DigitalOcean VPS.",
-    icon: Briefcase,
-  },
-  {
-    year: "2022 - 2023",
-    title: "Full-Stack Web Developer · Yolo Digital Myanmar",
-    description:
-      "Developed production web features and CMS-driven websites while collaborating in team delivery cycles.",
-    icon: Code2,
-  },
-]
 
 const values = [
   {
@@ -64,7 +42,7 @@ const values = [
 const highlights = [
   {
     label: "Experience",
-    value: "3+ Years",
+    value: `${yearsExperience}+ Years`,
     detail: "Full-stack web and mobile delivery",
   },
   {
@@ -80,7 +58,7 @@ const highlights = [
   {
     label: "Availability",
     value: "Remote",
-    detail: "Based in Bangkok, Thailand",
+    detail: `Based in ${location}`,
   },
 ]
 
@@ -88,24 +66,39 @@ export default function AboutPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <div data-reveal className="mb-12">
-          <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
-            About Me
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
-            {"I'm "}
-            <span className="text-primary">Thant Zin Htet</span>
-            {", a Full-Stack Web Developer"}
-          </h1>
-          <p className="text-muted-foreground leading-relaxed max-w-2xl">
-            I build e-commerce platforms, POS systems, custom CMS websites, and
-            mobile apps with a focus on clean code and reliable product
-            delivery. I am currently working at Ravus Law Firm (since January
-            2026) and available for freelance and part-time projects.
-          </p>
+        <div
+          data-reveal
+          className="mb-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between"
+        >
+          <div>
+            <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
+              About Me
+            </p>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
+              {"I'm "}
+              <span className="text-primary">Thant Zin Htet</span>
+              {", a Full-Stack Web Developer"}
+            </h1>
+            <p className="text-muted-foreground leading-relaxed max-w-2xl">
+              I build e-commerce platforms, POS systems, custom CMS websites,
+              and mobile apps with a focus on clean code and reliable product
+              delivery. I’m based in {location} and available for freelance and
+              part-time projects.
+            </p>
+          </div>
+          <Image
+            src="/assets/portrait.webp"
+            width={240}
+            height={240}
+            alt="Thant Zin Htet"
+            className="size-44 md:size-56 shrink-0 object-cover rounded-3xl grayscale"
+          />
         </div>
 
-        <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div
+          data-reveal-group
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
+        >
           {highlights.map((item) => (
             <div
               key={item.label}
@@ -125,13 +118,19 @@ export default function AboutPage() {
         </div>
 
         <div className="grid lg:grid-cols-5 gap-6 mb-24">
-          <div data-reveal className="lg:col-span-3 p-8 rounded-2xl border border-border/50 bg-secondary/30">
-            <h2 className="text-2xl font-bold text-foreground mb-6">Professional Summary</h2>
+          <div
+            data-reveal
+            className="lg:col-span-3 lg:sticky lg:top-28 self-start p-8 rounded-2xl border border-border/50 bg-secondary/30"
+          >
+            <h2 className="text-2xl font-bold text-foreground mb-6">
+              Professional Summary
+            </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                I am currently working as a Full-Stack Web Developer at Ravus
-                Law Firm, while continuing selected freelance and part-time
-                engagements.
+                I started working as a developer in February 2022. I’ve worked
+                remotely with Innoscript since 2023 and as a Full-Stack Web
+                Developer at Ravus Law Firm since January 2026. I also take on
+                freelance web and mobile projects.
               </p>
               <p>
                 My primary stack includes React, Next.js, React Native, Laravel,
@@ -154,25 +153,32 @@ export default function AboutPage() {
           </div>
 
           <div data-reveal-group className="lg:col-span-2 flex flex-col gap-4">
-            {timeline.map((item) => (
-              <div
-                key={`${item.year}-${item.title}`}
-                className="group p-6 rounded-2xl border border-border/50 bg-secondary/30 hover:border-primary/30 transition-all duration-300"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
-                    <item.icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-mono text-primary mb-1">{item.year}</p>
-                    <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                      {item.description}
-                    </p>
+            {timeline.map((item) => {
+              const Icon = companyIcons[item.company] ?? Briefcase
+              return (
+                <div
+                  key={item.company}
+                  className="group p-6 rounded-2xl border border-border/50 bg-secondary/30 hover:border-primary/30 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-mono text-primary mb-1">
+                        {item.period}
+                      </p>
+                      <h3 className="text-base font-semibold text-foreground">
+                        {item.company} · {item.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
 
@@ -187,8 +193,12 @@ export default function AboutPage() {
                 key={value.title}
                 className="p-7 rounded-2xl border border-border/50 bg-secondary/30 hover:border-primary/30 transition-all duration-300"
               >
-                <h3 className="text-lg font-bold text-foreground mb-2">{value.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
+                <h3 className="text-lg font-bold text-foreground mb-2">
+                  {value.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {value.description}
+                </p>
               </div>
             ))}
           </div>

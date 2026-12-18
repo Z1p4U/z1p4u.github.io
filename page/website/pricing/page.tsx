@@ -4,7 +4,8 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Pricing | Thant Zin Htet",
-  description: "Transparent pricing for web development services. From simple websites to full-scale applications.",
+  description:
+    "Transparent pricing for web development services. From simple websites to full-scale applications.",
 }
 
 const plans = [
@@ -12,7 +13,8 @@ const plans = [
     name: "Starter",
     price: "$500",
     period: "per project",
-    description: "Perfect for small businesses and personal projects that need a professional online presence.",
+    description:
+      "Perfect for small businesses and personal projects that need a professional online presence.",
     features: [
       "Single page website or landing page",
       "Fully responsive design",
@@ -28,7 +30,8 @@ const plans = [
     name: "Professional",
     price: "$1,500",
     period: "per project",
-    description: "For growing businesses that need a feature-rich website with backend functionality.",
+    description:
+      "For growing businesses that need a feature-rich website with backend functionality.",
     features: [
       "Multi-page website (up to 5 pages)",
       "CMS integration (WordPress or custom)",
@@ -46,7 +49,8 @@ const plans = [
     name: "Enterprise",
     price: "Custom",
     period: "project based",
-    description: "Full-scale custom applications, POS systems, or ecommerce platforms tailored to your needs.",
+    description:
+      "Full-scale custom applications, POS systems, or ecommerce platforms tailored to your needs.",
     features: [
       "Custom web or mobile application",
       "Full admin dashboard & CMS",
@@ -108,14 +112,23 @@ export default function PricingPage() {
 
               <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
               <div className="flex items-baseline gap-2 mt-3">
-                <span className="text-4xl font-bold text-primary">{plan.price}</span>
-                <span className="text-sm text-muted-foreground">{plan.period}</span>
+                <span className="text-4xl font-bold text-primary">
+                  {plan.price}
+                </span>
+                <span className="text-sm text-muted-foreground">
+                  {plan.period}
+                </span>
               </div>
-              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{plan.description}</p>
+              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                {plan.description}
+              </p>
 
               <ul className="mt-8 flex flex-col gap-3 flex-1">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                  >
                     <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
                     {feature}
                   </li>
@@ -124,10 +137,8 @@ export default function PricingPage() {
 
               <Link
                 href="/contact"
-                className={`mt-8 flex items-center justify-center gap-2 w-full py-3 rounded-full font-medium text-sm transition-colors ${
-                  plan.popular
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border border-border text-foreground hover:border-primary/50 hover:text-primary"
+                className={`mt-8 gap-2 w-full min-h-11 rounded-full font-medium text-sm ${
+                  plan.popular ? "site-filled-button" : "site-outline-button"
                 }`}
               >
                 {plan.cta}
@@ -139,22 +150,35 @@ export default function PricingPage() {
 
         {/* Add-ons */}
         <div className="mb-24">
-          <h2 data-reveal className="text-2xl font-bold text-foreground mb-8 text-center">Add-ons & Extras</h2>
-          <div data-reveal-group className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <h2
+            data-reveal
+            className="text-2xl font-bold text-foreground mb-8 text-center"
+          >
+            Add-ons & Extras
+          </h2>
+          <div
+            data-reveal-group
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          >
             {addons.map((addon) => (
               <div
                 key={addon.name}
                 className="flex items-center justify-between p-4 rounded-xl border border-border/50 bg-secondary/30"
               >
                 <span className="text-sm text-foreground">{addon.name}</span>
-                <span className="text-sm font-mono text-primary font-bold">{addon.price}</span>
+                <span className="text-sm font-mono text-primary font-bold">
+                  {addon.price}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
         {/* FAQ / CTA */}
-        <div data-reveal className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5">
+        <div
+          data-reveal
+          className="text-center p-12 rounded-3xl border border-primary/20 bg-primary/5"
+        >
           <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-3 text-balance">
             Not Sure Which Plan Fits?
@@ -166,7 +190,7 @@ export default function PricingPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
+            className="site-filled-button min-h-11 gap-2 px-5 font-medium rounded-full"
           >
             {"Let's Talk"}
             <ArrowRight className="w-4 h-4" />

@@ -22,7 +22,12 @@ export default function MagnetBtn({
   useEffect(() => {
     const hitArea = hitAreaRef.current;
     const magneticElement = magneticRef.current;
-    if (!hitArea || !magneticElement) return;
+    if (
+      !hitArea ||
+      !magneticElement ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
 
     const xTo = gsap.quickTo(magneticElement, "x", {
       duration: 0.82,

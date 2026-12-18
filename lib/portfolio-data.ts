@@ -6,21 +6,23 @@ import type {
   PortfolioSkill,
   ProjectDetailSection,
 } from "@/constants/types";
+import { location, phoneNumbers, yearsExperience } from "@/constants/profile";
+import { timeline } from "@/constants/experience";
+
 export const fallbackProfile: PortfolioProfile = {
   name: "Thant Zin Htet",
   headline: "Full-Stack Web Developer",
-  summary:
-    "Full-Stack Developer with 3+ years of experience building web applications, mobile apps, e-commerce platforms, CMS solutions, and custom business systems using React, Laravel, Node.js, and React Native.",
+  summary: `Full-Stack Developer with ${yearsExperience}+ years of experience building web applications, mobile apps, e-commerce platforms, CMS solutions, and custom business systems using React, Laravel, Node.js, and React Native.`,
   bio: "I build e-commerce platforms, POS systems, custom CMS websites, and mobile apps with a focus on clean code and reliable product delivery.",
   email: "zipshigoto310801@gmail.com",
-  phone: "+95 979 164 3043 / +84 39 975 4064",
-  location: "Bangkok, Thailand",
-  availability: "Available for freelance and part-time remote projects",
+  phone: phoneNumbers.map(({ number }) => number).join(" / "),
+  location,
+  availability: "Available for freelance & part-time work",
   github_url: "https://github.com/Z1p4U",
   linkedin_url: null,
   cv_url: "/assets/cv/CV.pdf",
   stats: {
-    years_experience: 3,
+    years_experience: yearsExperience,
     clients_count: 20,
     projects_count: 30,
   },
@@ -46,7 +48,7 @@ export const fallbackProjects: PortfolioProject[] = [
     description:
       "Marketplace-style e-commerce website for product browsing and online shopping flows.",
     tech_stack: ["React", "Redux", "shadcn/ui"],
-    category: "Ecommerces",
+    category: "E-commerce",
     source: "Netscriper Co., Ltd.",
     year: "2025",
     project_url: "https://www.minthilaexpress.com/",
@@ -117,7 +119,7 @@ export const fallbackProjects: PortfolioProject[] = [
     description:
       "Gaming item e-commerce storefront for top-up and digital product purchasing flows.",
     tech_stack: ["React", "Redux", "shadcn/ui"],
-    category: "Ecommerces",
+    category: "E-commerce",
     source: "Freelance",
     project_url: "https://lorigamingstore.com/",
     image_url: "/assets/projects/LoriGamingStore.webp",
@@ -456,22 +458,7 @@ export const fallbackSkills: PortfolioSkill[] = [
   { name: "WordPress", category: "CMS", proficiency: 88 },
 ];
 
-export const fallbackExperiences: PortfolioExperience[] = [
-  {
-    period: "Jan 2026 - Present",
-    title: "Full-Stack Web Developer",
-    company: "Ravus Law Firm",
-    description:
-      "Working on internal and client-facing web systems while maintaining production-grade code quality and delivery.",
-  },
-  {
-    period: "2023 - Present",
-    title: "Freelance Full-Stack & Mobile Developer",
-    company: null,
-    description:
-      "Delivering web and mobile projects for clients using React/Next.js, React Native, Laravel, and Node.js.",
-  },
-];
+export const fallbackExperiences: PortfolioExperience[] = timeline;
 
 export function makeFallbackDetailSections(
   project: PortfolioProject,

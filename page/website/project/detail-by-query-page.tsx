@@ -14,7 +14,10 @@ export function ProjectDetailByQuery() {
 
   if (!project) {
     return (
-      <div data-reveal className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
+      <div
+        data-reveal
+        className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center"
+      >
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.24em] text-primary">
             Project Detail
@@ -24,7 +27,7 @@ export function ProjectDetailByQuery() {
           </h1>
           <Link
             href="/project"
-            className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+            className="site-text-link mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-violet-300"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Projects

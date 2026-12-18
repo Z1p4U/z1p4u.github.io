@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   getPortfolioProjects,
@@ -17,6 +17,15 @@ const projects = getPortfolioProjects();
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
+
+  const results = useRef<HTMLDivElement>(null);
+
+  function goToPage(page: number) {
+    if (page === currentPage) return;
+    setCurrentPage(page);
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 
   const filtered =
     activeCategory === "All"
@@ -51,15 +60,16 @@ export default function ProjectsPage() {
           {categories.map((category) => (
             <button
               key={category}
+              aria-pressed={activeCategory === category}
               onClick={() => {
                 setActiveCategory(category);
                 setCurrentPage(1);
               }}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-full transition-all duration-200",
+                "px-3.5 min-h-11 text-sm font-medium rounded-full",
                 activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-muted border border-border/50",
+                  ? "site-filled-button"
+                  : "site-outline-button",
               )}
             >
               {category}
@@ -67,7 +77,17 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        <div data-reveal-group className="grid md:grid-cols-2 gap-6">
+        <p className="sr-only" role="status">
+          {activeCategory} projects, page {currentPage} of {totalPages}
+        </p>
+        <div
+          data-reveal-group
+          ref={results}
+          tabIndex={-1}
+          aria-label="Project results"
+          role="region"
+          className="grid scroll-mt-24 md:grid-cols-2 gap-6 outline-none"
+        >
           {paginatedProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
@@ -80,37 +100,38 @@ export default function ProjectsPage() {
           >
             <button
               type="button"
-              onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+              onClick={() => goToPage(currentPage - 1)}
               disabled={currentPage === 1}
-              className="px-4 py-2 text-sm rounded-full border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="site-outline-button min-h-11 px-4 text-sm rounded-full disabled:opacity-40"
             >
               Previous
             </button>
-            {Array.from({ length: totalPages }, (_, index) => {
-              const page = index + 1;
-              return (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => setCurrentPage(page)}
-                  className={cn(
-                    "w-9 h-9 text-sm rounded-full border transition-colors",
-                    currentPage === page
-                      ? "bg-primary text-primary-foreground border-primary"
-                      : "border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/40",
-                  )}
-                >
-                  {page}
-                </button>
-              );
-            })}
+            <div className="order-first flex w-full justify-center gap-1 sm:order-none sm:w-auto">
+              {Array.from({ length: totalPages }, (_, index) => {
+                const page = index + 1;
+                return (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => goToPage(page)}
+                    aria-current={currentPage === page ? "page" : undefined}
+                    className={cn(
+                      "size-11 text-sm rounded-full",
+                      currentPage === page
+                        ? "site-filled-button"
+                        : "site-outline-button",
+                    )}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+            </div>
             <button
               type="button"
-              onClick={() =>
-                setCurrentPage((page) => Math.min(totalPages, page + 1))
-              }
+              onClick={() => goToPage(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="px-4 py-2 text-sm rounded-full border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="site-outline-button min-h-11 px-4 text-sm rounded-full disabled:opacity-40"
             >
               Next
             </button>
@@ -125,7 +146,7 @@ export default function ProjectsPage() {
             I also have in-house POS systems, HR software, and internal apps
             that are still in development or private by owner policy. If you
             want to review those examples,{" "}
-            <Link href="/contact" className="text-primary hover:underline">
+            <Link href="/contact" className="site-text-link text-violet-300">
               contact me personally
             </Link>{" "}
             and I can share demos when owner permission is available.

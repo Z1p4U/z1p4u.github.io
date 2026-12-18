@@ -10,10 +10,7 @@ import {
   Layers3,
 } from "lucide-react";
 
-import type {
-  PortfolioProject,
-  ProjectDetailSection,
-} from "@/constants/types";
+import type { PortfolioProject, ProjectDetailSection } from "@/constants/types";
 import { cn } from "@/lib/utils";
 
 function SectionImage({
@@ -34,7 +31,7 @@ function SectionImage({
           fill
           unoptimized
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-top"
+          className="object-contain"
         />
       </div>
       {section.caption ? (
@@ -89,7 +86,7 @@ function DetailSection({
             href={section.external_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+            className="site-text-link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-violet-300"
           >
             Open Reference
             <ExternalLink className="h-4 w-4" />
@@ -112,11 +109,7 @@ function DetailSection({
   );
 }
 
-export function ProjectDetailView({
-  project,
-}: {
-  project: PortfolioProject;
-}) {
+export function ProjectDetailView({ project }: { project: PortfolioProject }) {
   const sections = [...(project.detail_sections ?? [])].sort(
     (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0),
   );
@@ -126,13 +119,16 @@ export function ProjectDetailView({
       <div className="mx-auto max-w-6xl">
         <Link
           href="/project"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+          className="site-text-link mb-10 inline-flex min-h-11 items-center gap-2 text-sm text-violet-300"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Projects
         </Link>
 
-        <div data-reveal-group className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div
+          data-reveal-group
+          className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start"
+        >
           <div className="min-w-0">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-mono text-primary">
@@ -182,7 +178,7 @@ export function ProjectDetailView({
                   href={project.repository_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-border/60 px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                  className="site-outline-button gap-2 rounded-md px-3 min-h-11 text-sm"
                 >
                   <Github className="h-4 w-4" />
                   Code
@@ -193,7 +189,7 @@ export function ProjectDetailView({
                   href={project.project_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="site-filled-button gap-2 rounded-md px-3 min-h-11 text-sm font-medium"
                 >
                   Live Project
                   <ExternalLink className="h-4 w-4" />
@@ -204,7 +200,10 @@ export function ProjectDetailView({
         </div>
 
         {project.image_url ? (
-          <div data-reveal className="mt-12 overflow-hidden rounded-2xl border border-border/50 bg-secondary/25">
+          <div
+            data-reveal
+            className="mt-12 overflow-hidden rounded-2xl border border-border/50 bg-secondary/25"
+          >
             <div className="relative aspect-[16/8] min-h-[260px]">
               <Image
                 src={project.image_url}
@@ -213,7 +212,7 @@ export function ProjectDetailView({
                 unoptimized
                 priority
                 sizes="100vw"
-                className="object-cover object-top"
+                className="object-contain"
               />
             </div>
           </div>
