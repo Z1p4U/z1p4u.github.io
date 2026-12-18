@@ -1,17 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Download,
-  Github,
-  Mail,
-  Phone,
-  ArrowDown,
-  type LucideIcon,
-} from "lucide-react";
+import { Download, Github, Mail, Phone, ArrowDown } from "lucide-react";
 import Link from "next/link";
 import { usePortfolioOverview } from "@/hooks/use-public-portfolio";
 import { setOutlineButtonPosition } from "@/lib/outline-button";
+
+const TYPE_DELAY_MS = 70;
+const DELETE_DELAY_MS = 30;
+const ROLE_PAUSE_MS = 2000;
 
 const roles = [
   "Full-Stack Web Developer",
@@ -36,33 +33,27 @@ export function HeroSection() {
       : null,
     { href: `mailto:${profile.email}`, icon: Mail, label: "Email" },
     phoneHref ? { href: phoneHref, icon: Phone, label: "Phone" } : null,
-  ].filter(Boolean) as Array<{
-    href: string;
-    icon: LucideIcon;
-    label: string;
-  }>;
+  ].filter((link) => link !== null);
 
   useEffect(() => {
     const role = roles[roleIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < role.length) {
-            setDisplayText(role.slice(0, displayText.length + 1));
-          } else {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(role.slice(0, displayText.length - 1));
-          } else {
-            setIsDeleting(false);
-            setRoleIndex((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 30 : 70,
-    );
+    const atEnd = !isDeleting && displayText.length === role.length;
+    const delay = atEnd
+      ? ROLE_PAUSE_MS + TYPE_DELAY_MS
+      : isDeleting
+        ? DELETE_DELAY_MS
+        : TYPE_DELAY_MS;
+    const timeout = setTimeout(() => {
+      if (atEnd) {
+        setIsDeleting(true);
+      } else if (isDeleting && !displayText) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+      } else {
+        const nextLength = displayText.length + (isDeleting ? -1 : 1);
+        setDisplayText(role.slice(0, nextLength));
+      }
+    }, delay);
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex]);
 
@@ -126,14 +117,6 @@ export function HeroSection() {
               onPointerMove={setOutlineButtonPosition}
             >
               <span>{"Let's Talk"}</span>
-            </Link>
-            <Link
-              href="/project"
-              className="!hidden site-outline-button px-8 py-3.5 border border-border text-foreground font-medium rounded-lg"
-              onPointerEnter={setOutlineButtonPosition}
-              onPointerMove={setOutlineButtonPosition}
-            >
-              <span>View Work</span>
             </Link>
             {profile.cv_url ? (
               <a

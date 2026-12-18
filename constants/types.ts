@@ -1,7 +1,8 @@
 export type ProjectDetailSection = {
   id?: number;
   project_id?: number;
-  block_type: "overview" | "challenge" | "contribution" | "implementation" | "result";
+  block_type:
+    "overview" | "challenge" | "contribution" | "implementation" | "result";
   layout: "image_left" | "image_right" | "full_width" | "text_only";
   title: string;
   body: string;
@@ -29,7 +30,6 @@ export type PortfolioProject = {
   sort_order?: number;
   is_featured?: boolean;
   is_published?: boolean;
-  lowVisibility?: boolean;
   linkKind?: "android";
   detail_sections?: ProjectDetailSection[];
 };
@@ -133,7 +133,7 @@ export type ProfilePayload = Omit<PortfolioProfile, "id" | "stats"> & {
 
 export type ProjectPayload = Omit<
   PortfolioProject,
-  "id" | "detail_sections" | "lowVisibility" | "linkKind"
+  "id" | "detail_sections" | "linkKind"
 >;
 
 export type ProjectDetailSectionPayload = Omit<

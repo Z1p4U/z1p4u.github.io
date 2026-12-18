@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { type SyntheticEvent, useEffect, useMemo, useState } from "react";
 
-import type { PortfolioProject } from "@/constants/types";
+import type { PortfolioProject, ProfilePayload } from "@/constants/types";
 import {
   useCreateProjectDetailSectionMutation,
   useCreateProjectMutation,
@@ -19,12 +19,15 @@ import {
   useUpdateProjectDetailSectionMutation,
   useUpdateProjectMutation,
 } from "@/redux/api/portfolioApi";
-import type { ProjectDetailSectionPayload, ProfilePayload } from "@/constants/types";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { clearCredentials } from "@/redux/slices/authSlice";
 
 import { DashboardShell } from "../components/dashboard-shell";
-import { nullable, projectToForm, projectToPayload } from "../lib/helpers";
+import {
+  projectToForm,
+  projectToPayload,
+  sectionToPayload,
+} from "../lib/helpers";
 import { OverviewPanel } from "../components/overview-panel";
 import { ProfilePanel } from "../components/profile-panel";
 import { ProjectsPanel } from "../components/projects-panel";
@@ -146,13 +149,17 @@ export default function DashboardPage() {
     router.push("/dashboard/login");
   };
 
-  const handleProfileSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleProfileSubmit = async (
+    event: SyntheticEvent<HTMLFormElement>,
+  ) => {
     event.preventDefault();
     await updateProfile(profileForm).unwrap();
     setNotice("Profile updated.");
   };
 
-  const handleProjectSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleProjectSubmit = async (
+    event: SyntheticEvent<HTMLFormElement>,
+  ) => {
     event.preventDefault();
     const payload = projectToPayload(projectForm);
 
@@ -175,24 +182,11 @@ export default function DashboardPage() {
     setNotice("Project deleted.");
   };
 
-  const buildDetailPayload = (): ProjectDetailSectionPayload => ({
-    block_type: detailForm.block_type,
-    layout: detailForm.layout,
-    title: detailForm.title,
-    body: detailForm.body,
-    image_url: nullable(detailForm.image_url),
-    image_alt: nullable(detailForm.image_alt),
-    caption: nullable(detailForm.caption),
-    external_url: nullable(detailForm.external_url),
-    sort_order: Number(detailForm.sort_order || 0),
-    is_published: detailForm.is_published,
-  });
-
   const handleDetailSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedProjectId) return;
 
-    const payload = buildDetailPayload();
+    const payload = sectionToPayload(detailForm);
 
     if (detailForm.id) {
       await updateDetailSection({
@@ -272,14 +266,12 @@ export default function DashboardPage() {
         <ProjectsPanel
           detailForm={detailForm}
           detailSections={detailSections}
-          isCreatingDetail={isCreatingDetail}
-          isCreatingProject={isCreatingProject}
+          isSavingDetail={isCreatingDetail || isUpdatingDetail}
+          isSavingProject={isCreatingProject || isUpdatingProject}
           isDeletingDetail={isDeletingDetail}
           isDeletingProject={isDeletingProject}
           isDetailsFetching={isDetailsFetching}
           isProjectsFetching={isProjectsFetching}
-          isUpdatingDetail={isUpdatingDetail}
-          isUpdatingProject={isUpdatingProject}
           projectForm={projectForm}
           projects={projects}
           selectedProject={selectedProject}

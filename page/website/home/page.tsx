@@ -11,7 +11,6 @@ export default function HomePage() {
       <SkillsSection />
       <FeaturedProjectsSection />
       <ServicesSection />
-      {/* <PricingPreviewSection /> */}
       <ContactSection />
     </>
   );

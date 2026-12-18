@@ -4,8 +4,7 @@ import { Suspense } from "react";
 import { SiteChrome } from "@/components/site-chrome";
 import { AppProviders } from "@/components/app-providers";
 import "./globals.css";
-
-const GA_MEASUREMENT_ID = "G-RC2J8C15WC";
+import { GA_MEASUREMENT_ID } from "@/constants/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://z1p4u.github.io"),

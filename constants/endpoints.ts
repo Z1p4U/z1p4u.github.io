@@ -3,11 +3,6 @@ export const API_BASE_URL =
 
 export const endpoints = {
   PORTFOLIO: "/portfolio",
-  PROJECTS: "/projects",
-  PROJECT_DETAIL: (slug: string) => `/projects/${slug}`,
-  SERVICES: "/services",
-  SKILLS: "/skills",
-  EXPERIENCES: "/experiences",
   CONTACT_MESSAGES: "/contact-messages",
 
   LOGIN: "/auth/login",
@@ -21,6 +16,7 @@ export const endpoints = {
   ADMIN_PROJECT_DETAIL_SECTION: (projectId: number, sectionId: number) =>
     `/admin/projects/${projectId}/detail-sections/${sectionId}`,
   ADMIN_CONTACT_MESSAGES: "/admin/contact-messages",
-  ADMIN_CONTACT_MESSAGE_READ: (id: number) => `/admin/contact-messages/${id}/read`,
+  ADMIN_CONTACT_MESSAGE_READ: (id: number) =>
+    `/admin/contact-messages/${id}/read`,
   ADMIN_CONTACT_MESSAGE: (id: number) => `/admin/contact-messages/${id}`,
 } as const;

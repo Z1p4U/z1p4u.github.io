@@ -4,19 +4,13 @@ import { Github, Mail, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MagnetBtn from "@/components/global/MagnetBtn";
+import { footerLinks } from "@/constants/site";
 import { cn } from "@/lib/utils";
 import { setOutlineButtonPosition } from "@/lib/outline-button";
 
 const socialLinks = [
   { href: "https://github.com/Z1p4U", icon: Github, label: "GitHub" },
   { href: "mailto:zipshigoto310801@gmail.com", icon: Mail, label: "Email" },
-];
-
-const footerLinks = [
-  { href: "/about", label: "About" },
-  { href: "/service", label: "Services" },
-  { href: "/project", label: "Projects" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function Footer() {

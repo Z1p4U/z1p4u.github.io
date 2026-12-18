@@ -1,6 +1,7 @@
 import type {
   PortfolioProject,
   ProjectDetailSection,
+  ProjectDetailSectionPayload,
   ProjectPayload,
 } from "@/constants/types";
 
@@ -45,7 +46,9 @@ export function projectToForm(project: PortfolioProject): ProjectFormState {
   };
 }
 
-export function projectToPayload(projectForm: ProjectFormState): ProjectPayload {
+export function projectToPayload(
+  projectForm: ProjectFormState,
+): ProjectPayload {
   return {
     title: projectForm.title,
     slug: projectForm.slug || slugify(projectForm.title),
@@ -79,6 +82,19 @@ export function sectionToForm(section: ProjectDetailSection): DetailFormState {
   };
 }
 
-export function statusText(isLoading: boolean, label = "Saving...") {
-  return isLoading ? label : null;
+export function sectionToPayload(
+  detailForm: DetailFormState,
+): ProjectDetailSectionPayload {
+  return {
+    block_type: detailForm.block_type,
+    layout: detailForm.layout,
+    title: detailForm.title,
+    body: detailForm.body,
+    image_url: nullable(detailForm.image_url),
+    image_alt: nullable(detailForm.image_alt),
+    caption: nullable(detailForm.caption),
+    external_url: nullable(detailForm.external_url),
+    sort_order: Number(detailForm.sort_order || 0),
+    is_published: detailForm.is_published,
+  };
 }

@@ -6,10 +6,6 @@ import type {
   PortfolioSkill,
   ProjectDetailSection,
 } from "@/constants/types";
-import { API_BASE_URL } from "@/constants/endpoints";
-
-export const portfolioApiBaseUrl = API_BASE_URL;
-
 export const fallbackProfile: PortfolioProfile = {
   name: "Thant Zin Htet",
   headline: "Full-Stack Web Developer",
@@ -53,7 +49,7 @@ export const fallbackProjects: PortfolioProject[] = [
     category: "Ecommerces",
     source: "Netscriper Co., Ltd.",
     year: "2025",
-    project_url: "https://minthilaexpress.com",
+    project_url: "https://www.minthilaexpress.com/",
     image_url: "/assets/projects/MTLExpressE-commerce.webp",
     is_featured: true,
   },
@@ -123,7 +119,7 @@ export const fallbackProjects: PortfolioProject[] = [
     tech_stack: ["React", "Redux", "shadcn/ui"],
     category: "Ecommerces",
     source: "Freelance",
-    project_url: "http://lorigamingstore.com/",
+    project_url: "https://lorigamingstore.com/",
     image_url: "/assets/projects/LoriGamingStore.webp",
   },
   {
@@ -315,7 +311,8 @@ export const fallbackProjects: PortfolioProject[] = [
   {
     title: "The North Creators",
     slug: "the-north-creators",
-    description: "Static company portfolio website built in early-career period.",
+    description:
+      "Static company portfolio website built in early-career period.",
     tech_stack: ["HTML", "CSS", "JavaScript", "PHP"],
     category: "Portfolio",
     source: "Netscriper Co., Ltd.",
@@ -395,17 +392,6 @@ export const fallbackProjects: PortfolioProject[] = [
     source: "Netscriper Co., Ltd.",
     project_url: "https://www.zlanddevelopment.com/",
     image_url: "/assets/projects/ZLandDevelopment.webp",
-  },
-  {
-    title: "Internal Revenue Department (UI Template)",
-    slug: "internal-revenue-department-ui-template",
-    description:
-      "UI template contribution for the Internal Revenue Department payment hub interface.",
-    tech_stack: ["HTML", "CSS"],
-    category: "Internal Template",
-    source: "Netscriper Co., Ltd.",
-    project_url: "https://uat-paymenthub.ird.gov.mm",
-    lowVisibility: true,
   },
 ];
 
@@ -504,8 +490,7 @@ export function makeFallbackDetailSections(
       block_type: "contribution",
       layout: "image_left",
       title: "My Contribution",
-      body:
-        "I contributed to planning the structure, building the main UI flow, connecting content or data requirements, and preparing the project for production handoff.",
+      body: "I contributed to planning the structure, building the main UI flow, connecting content or data requirements, and preparing the project for production handoff.",
       image_url: project.image_url,
       image_alt: `${project.title} contribution screenshot`,
       caption: "Contribution notes and selected interface work.",
@@ -514,8 +499,7 @@ export function makeFallbackDetailSections(
       block_type: "implementation",
       layout: "full_width",
       title: "Implementation Notes",
-      body:
-        "The implementation used the listed stack to keep the product easy to maintain and extend. This section can hold architecture, CMS setup, API, deployment, mobile flow, or performance notes.",
+      body: "The implementation used the listed stack to keep the product easy to maintain and extend. This section can hold architecture, CMS setup, API, deployment, mobile flow, or performance notes.",
       image_url: project.image_url,
       image_alt: `${project.title} implementation screenshot`,
       metadata: {
@@ -531,7 +515,8 @@ export function getFallbackProject(slug: string) {
 
   return {
     ...project,
-    detail_sections:
-      project.detail_sections?.length ? project.detail_sections : makeFallbackDetailSections(project),
+    detail_sections: project.detail_sections?.length
+      ? project.detail_sections
+      : makeFallbackDetailSections(project),
   };
 }

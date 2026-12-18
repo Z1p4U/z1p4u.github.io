@@ -6,8 +6,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { ProjectDetailSection } from "@/constants/types";
-import type { ProfilePayload } from "@/constants/types";
+import type { ProjectDetailSection, ProfilePayload } from "@/constants/types";
 
 export type DashboardTab = "overview" | "requests" | "projects" | "profile";
 
