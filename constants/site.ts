@@ -8,6 +8,14 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+export function isNavLinkActive(pathname: string, href: string) {
+  return (
+    pathname === href ||
+    (href === "/project" &&
+      (pathname === "/projects" || pathname.startsWith("/project/")))
+  );
+}
+
 export const footerLinks = navLinks.filter((link) => link.href !== "/");
 
 export const routeLabels: Record<string, string> = {

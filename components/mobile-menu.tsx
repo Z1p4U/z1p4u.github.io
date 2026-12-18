@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { navLinks } from "@/constants/site";
+import { isNavLinkActive, navLinks } from "@/constants/site";
 import { prefersReducedMotion } from "@/hooks/use-page-scroll-lock";
 
 const order = ["/", "/project", "/service", "/about", "/contact"];
@@ -84,8 +84,7 @@ export function MobileMenu({
         aria-haspopup="dialog"
         onClick={open}
       >
-        <span>Menu</span>
-        <i className="menu-lines" aria-hidden />
+        <span className="menu-lines" aria-hidden />
       </button>
       <dialog
         ref={dialog}
@@ -105,7 +104,7 @@ export function MobileMenu({
           aria-label={expanded ? "Close menu" : "Reopen menu"}
           onClick={expanded ? close : open}
         >
-          <i className="menu-lines" aria-hidden />
+          <span className="menu-lines" aria-hidden />
         </button>
         <div
           className="menu-panel"
@@ -124,11 +123,7 @@ export function MobileMenu({
               <nav aria-label="Mobile">
                 <p id="menu-title">Navigation</p>
                 {links.map((link, i) => {
-                  const active =
-                    pathname === link.href ||
-                    (link.href === "/project" &&
-                      (pathname === "/projects" ||
-                        pathname.startsWith("/project/")));
+                  const active = isNavLinkActive(pathname, link.href);
                   return (
                     <Link
                       key={link.href}

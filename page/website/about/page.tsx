@@ -1,4 +1,5 @@
-import type { Metadata } from "next"
+import { PortfolioSchema } from "@/components/portfolio-schema"
+import { pageMetadata } from "@/lib/seo"
 import Image from "next/image"
 import { Briefcase, Code2, Heart, Laptop, Smartphone } from "lucide-react"
 import { timeline } from "@/constants/experience"
@@ -10,11 +11,11 @@ const companyIcons: Record<string, typeof Briefcase> = {
   "Yolo Digital Myanmar": Code2,
 }
 
-export const metadata: Metadata = {
-  title: "About | Thant Zin Htet",
-  description:
-    "Learn more about Thant Zin Htet - full-stack web developer experienced in React, Next.js, React Native, Laravel, and Node.js.",
-}
+export const metadata = pageMetadata(
+  "/about",
+  "About Thant Zin Htet | Full-Stack Developer",
+  "Explore Thant Zin Htet’s experience building websites, mobile apps and business software for clients and teams, including Innoscript.",
+)
 
 const values = [
   {
@@ -65,6 +66,7 @@ const highlights = [
 export default function AboutPage() {
   return (
     <div className="relative z-10 pt-32 pb-24 px-6">
+      <PortfolioSchema type="ProfilePage" />
       <div className="max-w-6xl mx-auto">
         <div
           data-reveal

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { trackButtonPointer } from "@/lib/outline-button";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/footer";
@@ -25,7 +25,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <GoogleAnalyticsPageView measurementId={GA_MEASUREMENT_ID} />
+      <Suspense fallback={null}>
+        <GoogleAnalyticsPageView measurementId={GA_MEASUREMENT_ID} />
+      </Suspense>
       <StarField />
       <Navbar />
       <main className="site-motion-shell">

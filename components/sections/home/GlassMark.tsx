@@ -11,10 +11,12 @@ export function GlassMark() {
 
     let disposed = false;
     let stop: (() => void) | undefined;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canAnimate = window.matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+    );
 
     async function syncMotion() {
-      if (motion.matches) {
+      if (!canAnimate.matches) {
         stop?.();
         stop = undefined;
         return;
@@ -22,7 +24,7 @@ export function GlassMark() {
       if (!element || stop) return;
       try {
         const { startScene } = await import("./glass-scene");
-        if (disposed || stop || motion.matches) return;
+        if (disposed || stop || !canAnimate.matches) return;
         stop = startScene(element);
       } catch {
         // The static render stays visible if WebGL or the chunk is unavailable.
@@ -30,10 +32,10 @@ export function GlassMark() {
     }
 
     void syncMotion();
-    motion.addEventListener("change", syncMotion);
+    canAnimate.addEventListener("change", syncMotion);
     return () => {
       disposed = true;
-      motion.removeEventListener("change", syncMotion);
+      canAnimate.removeEventListener("change", syncMotion);
       stop?.();
     };
   }, []);

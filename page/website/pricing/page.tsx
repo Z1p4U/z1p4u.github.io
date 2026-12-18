@@ -1,12 +1,12 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import { Check, ArrowRight, MessageCircle } from "lucide-react"
 import Link from "next/link"
 
-export const metadata: Metadata = {
-  title: "Pricing | Thant Zin Htet",
-  description:
-    "Transparent pricing for web development services. From simple websites to full-scale applications.",
-}
+export const metadata = pageMetadata(
+  "/pricing",
+  "Web & App Development Pricing | Thant Zin Htet",
+  "Compare development packages for landing pages, business websites and custom applications. See what each package includes and request a quote.",
+)
 
 const plans = [
   {

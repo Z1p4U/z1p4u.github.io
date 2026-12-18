@@ -225,35 +225,24 @@
     padding-top: 5.5rem;
   }
   .hero-body {
-    grid-template-columns: 59% 41%;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: clamp(2rem, 6svh, 4rem) 1.3rem;
-  }
-  .hero-body > :not(.glass-mark, h1) {
-    grid-column: 1 / -1;
   }
   .hero-availability {
     font-size: clamp(0.61rem, 2.55vw, 0.78rem);
     letter-spacing: 0.02em;
   }
   .hero-body h1 {
-    font-size: 12vw;
-    align-self: center;
-    margin-block: 0.48em;
+    font-size: clamp(3.25rem, min(18vw, 11.5svh), 5.75rem);
+    margin-block: 0.3em 0.34em;
   }
   .glass-mark {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    grid-column: 2;
-    grid-row: 2;
-    place-self: center end;
-    width: 119%;
-    margin-right: -10%;
+    display: none;
   }
   .hero-intro {
     font-size: clamp(1.12rem, 5vw, 1.5rem);
     max-width: 26em;
+    text-wrap: pretty;
   }
   .hero-intro p + p {
     font-size: clamp(0.95rem, 3.8vw, 1.12rem);

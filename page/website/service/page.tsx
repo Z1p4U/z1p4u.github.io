@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   ArrowRight,
   Monitor,
@@ -13,11 +13,11 @@ import {
 import Link from "next/link";
 import { yearsExperience } from "@/constants/profile";
 
-export const metadata: Metadata = {
-  title: "Services | Thant Zin Htet",
-  description:
-    "Full-stack development services including e-commerce, POS systems, custom CMS websites, and React Native mobile apps.",
-};
+export const metadata = pageMetadata(
+  "/service",
+  "Web & Mobile App Development Services | Thant Zin Htet",
+  "Hire Thant Zin Htet to build a business website, online store, point-of-sale system, custom web app or React Native mobile app.",
+);
 
 const services = [
   {

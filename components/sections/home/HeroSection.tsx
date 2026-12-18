@@ -24,7 +24,7 @@ export function HeroSection() {
           {profile.availability || "Available for freelance & part-time work"}
         </div>
         <h1>
-          {names.join(" ")}
+          {names.join(" ")}{" "}
           <span>{lastName}.</span>
         </h1>
         <GlassMark />

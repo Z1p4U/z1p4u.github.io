@@ -96,30 +96,32 @@ body.page-motion-lock {
   padding-right: var(--page-lock-padding);
 }
 
-html.page-motion-lock,
-body.page-motion-lock,
-html:has(.home-intro-loader),
-body:has(.home-intro-loader),
-html:has(.route-transition-veil),
-body:has(.route-transition-veil) {
-  overflow: hidden !important;
-  overscroll-behavior: none;
-  cursor: wait !important;
-}
+@media (scripting: enabled) {
+  html.page-motion-lock,
+  body.page-motion-lock,
+  html:has(.home-intro-loader),
+  body:has(.home-intro-loader),
+  html:has(.route-transition-veil),
+  body:has(.route-transition-veil) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    cursor: wait !important;
+  }
 
-html.page-motion-lock *,
-body.page-motion-lock *,
-html:has(.home-intro-loader) *,
-body:has(.home-intro-loader) *,
-html:has(.route-transition-veil) *,
-body:has(.route-transition-veil) * {
-  cursor: wait !important;
-}
+  html.page-motion-lock *,
+  body.page-motion-lock *,
+  html:has(.home-intro-loader) *,
+  body:has(.home-intro-loader) *,
+  html:has(.route-transition-veil) *,
+  body:has(.route-transition-veil) * {
+    cursor: wait !important;
+  }
 
-body.page-motion-lock,
-body:has(.home-intro-loader),
-body:has(.route-transition-veil) {
-  touch-action: none;
+  body.page-motion-lock,
+  body:has(.home-intro-loader),
+  body:has(.route-transition-veil) {
+    touch-action: none;
+  }
 }
 
 .page-motion-fake-scrollbar {
@@ -277,8 +279,10 @@ body:has(.route-transition-veil) {
     opacity: 1;
   }
 
-  body:has(.home-intro-loader:not(.is-exiting)) [data-reveal-group] > * {
-    animation-play-state: paused;
+  @media (scripting: enabled) {
+    body:has(.home-intro-loader:not(.is-exiting)) [data-reveal-group] > * {
+      animation-play-state: paused;
+    }
   }
 
   [data-reveal]:not([data-reveal-pending]) > .h-px,
@@ -322,7 +326,7 @@ body:has(.route-transition-veil) {
   box-shadow: 0 10px 26px rgba(124, 58, 237, 0.08);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .site-motion-shell,
   .site-motion-shell *,
   .route-transition-veil,
@@ -337,6 +341,7 @@ body:has(.route-transition-veil) {
   }
 
   .route-transition-veil,
+  .page-motion-fake-scrollbar,
   .home-intro-loader {
     display: none !important;
   }

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Credits & Attributions | Thant Zin Htet",
-  description:
-    "Credits and attributions for tools, libraries, icons, and resources used in this portfolio.",
-};
+export const metadata = pageMetadata(
+  "/credits",
+  "Credits & Attributions | Thant Zin Htet",
+  "Find the tools, libraries, icons and design resources behind Thant Zin Htet’s portfolio, with links to their creators.",
+);
 
 const attributions = [
   {

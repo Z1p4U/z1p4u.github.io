@@ -8,7 +8,7 @@ import { MobileMenu } from "@/components/mobile-menu";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import MagnetBtn from "@/components/global/MagnetBtn";
-import { navLinks } from "@/constants/site";
+import { isNavLinkActive, navLinks } from "@/constants/site";
 import { useNavContrast } from "@/hooks/use-nav-contrast";
 
 export function Navbar() {
@@ -16,8 +16,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { navRef, navTextColors } = useNavContrast(pathname);
 
-  const isActiveRoute = (href: string) =>
-    pathname === href || (href === "/project" && pathname === "/projects");
   const hireMeContrast = showScrolledNav
     ? "dark"
     : navTextColors.hireMe === "#000"
@@ -73,7 +71,7 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => {
-              const isActive = isActiveRoute(link.href);
+              const isActive = isNavLinkActive(pathname, link.href);
               return (
                 <MagnetBtn key={link.href} strength={0.34}>
                   <Link
