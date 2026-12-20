@@ -49,21 +49,20 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="inline-flex min-w-21.5 items-center"
+            className="inline-flex min-h-12 min-w-18.5 items-center"
             aria-label="Thant Zin Htet home"
           >
             <Image
-              src="/assets/logo/logo.png"
-              alt="Thant Zin Htet logo"
-              width={70}
-              height={70}
+              src="/assets/logo/zip.svg"
+              alt="ZIP — Thant Zin Htet"
+              width={64}
+              height={28}
               priority
-              className="h-16 w-16 object-contain"
               data-nav-color="logo"
               style={{
                 filter:
                   !showScrolledNav && navTextColors.logo === "#000"
-                    ? "invert(1)"
+                    ? "brightness(0)"
                     : undefined,
               }}
             />
@@ -78,12 +77,7 @@ export function Navbar() {
                     href={link.href}
                     data-nav-color={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "site-nav-link relative inline-flex h-10 items-center px-4 text-[15px] font-medium transition-colors duration-200",
-                      isActive
-                        ? "text-primary"
-                        : "text-foreground hover:text-foreground",
-                    )}
+                    className="site-nav-link inline-flex h-10 items-center px-4 text-[15px] font-medium text-foreground"
                     style={
                       isActive || showScrolledNav
                         ? undefined

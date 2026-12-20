@@ -8,12 +8,14 @@ type MagnetBtnProps = {
   children: ReactNode;
   className?: string;
   strength?: number;
+  followTouch?: boolean;
 };
 
 export default function MagnetBtn({
   children,
   className,
   strength = 0.34,
+  followTouch = false,
 }: MagnetBtnProps) {
   // Magnetic pull intensity: increase `strength` for more movement, decrease for a subtler effect.
   const hitAreaRef = useRef<HTMLDivElement | null>(null);
@@ -38,30 +40,43 @@ export default function MagnetBtn({
       ease: "elastic.out(1.05, 0.34)",
     });
 
-    const handleMouseMove = (event: MouseEvent) => {
+    const reset = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch" && !followTouch) return;
+
       const rect = hitArea.getBoundingClientRect();
       const x = event.clientX - (rect.left + rect.width / 2);
       const y = event.clientY - (rect.top + rect.height / 2);
+
+      // Touch can keep delivering moves after the finger leaves the button.
+      if (Math.abs(x) > rect.width / 2 || Math.abs(y) > rect.height / 2) {
+        reset();
+        return;
+      }
 
       xTo(x * strength);
       yTo(y * strength);
     };
 
-    const handleMouseLeave = () => {
-      xTo(0);
-      yTo(0);
-    };
-
-    hitArea.addEventListener("mousemove", handleMouseMove);
-    hitArea.addEventListener("mouseleave", handleMouseLeave);
+    hitArea.addEventListener("pointermove", move);
+    hitArea.addEventListener("pointerleave", reset);
+    if (followTouch) {
+      hitArea.addEventListener("pointerdown", move);
+      hitArea.addEventListener("pointercancel", reset);
+    }
 
     return () => {
-      hitArea.removeEventListener("mousemove", handleMouseMove);
-      hitArea.removeEventListener("mouseleave", handleMouseLeave);
-      xTo(0);
-      yTo(0);
+      hitArea.removeEventListener("pointermove", move);
+      hitArea.removeEventListener("pointerleave", reset);
+      hitArea.removeEventListener("pointerdown", move);
+      hitArea.removeEventListener("pointercancel", reset);
+      reset();
     };
-  }, [strength]);
+  }, [strength, followTouch]);
 
   return (
     <div ref={hitAreaRef} className={cn("inline-flex", className)}>

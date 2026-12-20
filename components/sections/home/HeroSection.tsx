@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Github, Mail, Phone } from "lucide-react";
 import { usePortfolioOverview } from "@/hooks/use-public-portfolio";
 import { location, phoneNumbers, yearsExperience } from "@/constants/profile";
@@ -27,7 +26,7 @@ export function HeroSection() {
           {names.join(" ")}{" "}
           <span>{lastName}.</span>
         </h1>
-        <GlassMark />
+        <GlassMark shape="infinity" />
         <div className="hero-intro">
           <p>
             I build websites, mobile apps, and business software that help
@@ -43,12 +42,10 @@ export function HeroSection() {
             <span>View My Work</span>
             <ArrowUpRight size={21} />
           </a>
-          <Link href="/contact" className="site-outline-button">
-            <span>Let&apos;s Talk</span>
-          </Link>
           {profile.cv_url && (
-            <a href={profile.cv_url} download className="hero-cv site-text-link">
-              Download CV <ArrowDown size={19} />
+            <a href={profile.cv_url} download className="site-outline-button">
+              <span>Download CV</span>
+              <ArrowDown size={19} />
             </a>
           )}
         </div>
@@ -65,6 +62,7 @@ export function HeroSection() {
         <div className="hero-socials">
           {profile.github_url && (
             <a
+              className="site-text-link"
               href={profile.github_url}
               target="_blank"
               rel="noreferrer"
@@ -73,10 +71,15 @@ export function HeroSection() {
               <Github />
             </a>
           )}
-          <a href={`mailto:${profile.email}`} aria-label="Email">
+          <a
+            className="site-text-link"
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
+          >
             <Mail />
           </a>
           <a
+            className="site-text-link"
             href={phoneNumbers[1].href}
             aria-label={`Call ${phoneNumbers[1].number}`}
           >

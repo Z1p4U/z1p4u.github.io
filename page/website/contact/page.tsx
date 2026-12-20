@@ -122,7 +122,7 @@ export default function ContactPage() {
 
   return (
     <section id="contact" className="relative z-10 pt-32 pb-24 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto max-w-6xl max-md:grid max-md:grid-cols-1 max-md:[reading-flow:grid-rows]">
         <div data-reveal className="mb-12">
           <p className="text-sm font-mono tracking-[0.3em] text-primary uppercase mb-4">
             Contact
@@ -182,11 +182,11 @@ export default function ContactPage() {
           ))}
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-5">
+        <div className="max-md:contents md:grid md:items-start md:gap-6 lg:grid-cols-5">
           {/* Contact Form */}
           <div
             data-reveal
-            className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 sm:p-8 lg:col-span-3"
+            className="self-start rounded-2xl border border-border/50 bg-secondary/30 p-6 max-md:row-start-2 max-md:mb-6 sm:p-8 lg:col-span-3"
           >
             {status === "sent" ? (
               <Card

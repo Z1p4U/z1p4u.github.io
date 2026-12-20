@@ -12,9 +12,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Thant Zin Htet" }],
   creator: "Thant Zin Htet",
   icons: {
-    icon: [{ url: "/assets/logo/logo.png", type: "image/png" }],
-    shortcut: "/assets/logo/logo.png",
-    apple: "/assets/logo/logo.png",
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "180x180" },
+      { url: "/assets/logo/zip-tile.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 

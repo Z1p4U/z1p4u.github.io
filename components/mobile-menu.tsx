@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
+import MagnetBtn from "@/components/global/MagnetBtn";
 import { isNavLinkActive, navLinks } from "@/constants/site";
 import { prefersReducedMotion } from "@/hooks/use-page-scroll-lock";
-
-const order = ["/", "/project", "/service", "/about", "/contact"];
-const links = [...navLinks].sort(
-  (a, b) => order.indexOf(a.href) - order.indexOf(b.href),
-);
 
 export function MobileMenu({
   scrolled,
@@ -74,18 +70,20 @@ export function MobileMenu({
 
   return (
     <>
-      <button
-        type="button"
-        className="mobile-trigger"
-        data-floating={scrolled}
-        aria-controls="mobile-navigation"
-        aria-label="Open menu"
-        aria-expanded={expanded}
-        aria-haspopup="dialog"
-        onClick={open}
-      >
-        <span className="menu-lines" aria-hidden />
-      </button>
+      <MagnetBtn followTouch className="mobile-trigger-wrap" strength={0.3}>
+        <button
+          type="button"
+          className="mobile-trigger"
+          data-floating={scrolled}
+          aria-controls="mobile-navigation"
+          aria-label="Open menu"
+          aria-expanded={expanded}
+          aria-haspopup="dialog"
+          onClick={open}
+        >
+          <span className="menu-lines" aria-hidden />
+        </button>
+      </MagnetBtn>
       <dialog
         ref={dialog}
         id="mobile-navigation"
@@ -98,14 +96,16 @@ export function MobileMenu({
           close();
         }}
       >
-        <button
-          type="button"
-          className="menu-close"
-          aria-label={expanded ? "Close menu" : "Reopen menu"}
-          onClick={expanded ? close : open}
-        >
-          <span className="menu-lines" aria-hidden />
-        </button>
+        <MagnetBtn followTouch className="menu-close-wrap" strength={0.3}>
+          <button
+            type="button"
+            className="menu-close"
+            aria-label={expanded ? "Close menu" : "Reopen menu"}
+            onClick={expanded ? close : open}
+          >
+            <span className="menu-lines" aria-hidden />
+          </button>
+        </MagnetBtn>
         <div
           className="menu-panel"
           onTransitionEnd={(event) => {
@@ -122,7 +122,7 @@ export function MobileMenu({
             <div className="menu-content">
               <nav aria-label="Mobile">
                 <p id="menu-title">Navigation</p>
-                {links.map((link, i) => {
+                {navLinks.map((link, i) => {
                   const active = isNavLinkActive(pathname, link.href);
                   return (
                     <Link
@@ -130,9 +130,9 @@ export function MobileMenu({
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       style={{
-                        transitionDelay: (expanded ? 100 : 0) + i * 30 + "ms",
+                        transitionDelay: `${(expanded ? 100 : 0) + i * 30}ms`,
                       }}
-                      onClick={() => {
+                      onNavigate={() => {
                         if (link.href === pathname) {
                           window.scrollTo({ top: 0, behavior: "instant" });
                         }
@@ -146,16 +146,20 @@ export function MobileMenu({
               </nav>
               <div className="menu-social">
                 <p>Connect</p>
-                <a
-                  href="https://github.com/Z1p4U"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub <ArrowUpRight />
-                </a>
-                <a href="mailto:zipshigoto310801@gmail.com">
-                  Email <ArrowUpRight />
-                </a>
+                <MagnetBtn followTouch strength={0.26}>
+                  <a
+                    href="https://github.com/Z1p4U"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub <ArrowUpRight />
+                  </a>
+                </MagnetBtn>
+                <MagnetBtn followTouch strength={0.26}>
+                  <a href="mailto:zipshigoto310801@gmail.com">
+                    Email <ArrowUpRight />
+                  </a>
+                </MagnetBtn>
               </div>
             </div>
           </div>

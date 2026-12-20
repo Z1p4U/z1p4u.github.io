@@ -93,7 +93,7 @@ export default function AboutPage() {
             width={240}
             height={240}
             alt="Thant Zin Htet"
-            className="size-44 md:size-56 shrink-0 object-cover rounded-3xl grayscale"
+            className="size-44 max-md:order-first max-md:self-center md:size-56 shrink-0 object-cover rounded-3xl"
           />
         </div>
 

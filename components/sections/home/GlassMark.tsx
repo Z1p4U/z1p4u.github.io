@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-export function GlassMark() {
+import type { GlassShape } from "./glass-geometry";
+
+export function GlassMark({ shape }: { shape: GlassShape }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -12,7 +14,7 @@ export function GlassMark() {
     let disposed = false;
     let stop: (() => void) | undefined;
     const canAnimate = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
     );
 
     async function syncMotion() {
@@ -25,7 +27,7 @@ export function GlassMark() {
       try {
         const { startScene } = await import("./glass-scene");
         if (disposed || stop || !canAnimate.matches) return;
-        stop = startScene(element);
+        stop = startScene(element, shape);
       } catch {
         // The static render stays visible if WebGL or the chunk is unavailable.
       }
@@ -38,10 +40,10 @@ export function GlassMark() {
       canAnimate.removeEventListener("change", syncMotion);
       stop?.();
     };
-  }, []);
+  }, [shape]);
 
   return (
-    <div className="glass-mark" aria-hidden="true">
+    <div className="glass-mark" data-shape={shape} aria-hidden="true">
       <canvas ref={canvas} />
     </div>
   );

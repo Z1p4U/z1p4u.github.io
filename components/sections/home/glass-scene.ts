@@ -1,103 +1,14 @@
 import {
-  BufferGeometry,
-  CubicBezierCurve3,
-  CurvePath,
-  Float32BufferAttribute,
   MathUtils,
   Mesh,
   PerspectiveCamera,
   Scene,
   ShaderMaterial,
-  Vector3,
   WebGLRenderer,
 } from "three";
 
-// The four bends turn into depth. The front diagonal crosses the return
-// stroke without touching it, so the Z holds together from the sides too.
-function ribbonGeometry() {
-  const path = new CurvePath<Vector3>();
-  const point = (x: number, y: number, z: number) => new Vector3(x, y, z);
-  const start = point(-1.24, 0.76, -0.08);
-  let last = start;
-  function to(a: Vector3, b: Vector3, end: Vector3) {
-    path.add(new CubicBezierCurve3(last, a, b, end));
-    last = end;
-  }
-
-  to(
-    point(-0.55, 0.9, 0.04),
-    point(0.54, 1.17, -0.16),
-    point(1.19, 1.29, -0.1),
-  );
-  to(point(1.8, 1.4, -0.04), point(1.62, 1.24, 0.59), point(1.17, 1, 0.77));
-  to(
-    point(0.38, 0.55, 1.12),
-    point(-0.39, -0.51, 1.06),
-    point(-1.17, -1, 0.76),
-  );
-  to(
-    point(-1.6, -1.27, 0.58),
-    point(-1.71, -1.44, 0.07),
-    point(-1.23, -1.32, 0),
-  );
-  to(
-    point(-0.48, -1.17, -0.13),
-    point(0.56, -0.86, 0.12),
-    point(1.25, -0.7, 0),
-  );
-  to(
-    point(1.86, -0.56, -0.11),
-    point(1.83, -0.32, -0.66),
-    point(1.12, -0.22, -0.73),
-  );
-  to(
-    point(0.44, -0.13, -0.8),
-    point(-0.54, 0.2, -0.89),
-    point(-1.22, 0.28, -0.78),
-  );
-  to(point(-1.82, 0.35, -0.68), point(-1.84, 0.64, -0.19), start);
-
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
-  const rings = 320;
-  const sides = 40;
-  const up = point(0, 1, 0);
-  // A rounded rectangular cross section with gently crowned faces.
-  const profile = (x: number) => Math.sign(x) * Math.pow(Math.abs(x), 0.41);
-  for (let i = 0; i < rings; i++) {
-    const t = i / rings;
-    const center = path.getPoint(t);
-    const tangent = path.getTangent(t);
-    const wide = up.clone().projectOnPlane(tangent).normalize();
-    wide.applyAxisAngle(tangent, 0.32 * Math.sin(t * Math.PI * 6 - 1.1) + 0.29);
-    const depth = tangent.clone().cross(wide);
-    for (let j = 0; j < sides; j++) {
-      const a = ((j + 0.5) * Math.PI * 2) / sides;
-      const x = profile(Math.cos(a));
-      const y = profile(Math.sin(a));
-      const v = center
-        .clone()
-        .addScaledVector(wide, x * 0.302)
-        .addScaledVector(depth, y * 0.17);
-      positions.push(v.x, v.y, v.z);
-      uvs.push(x, y);
-      const next = (i + 1) % rings;
-      const k = (j + 1) % sides;
-      const p = i * sides + j,
-        q = i * sides + k;
-      const r = next * sides + j,
-        s = next * sides + k;
-      indices.push(p, q, r, q, s, r);
-    }
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  return geometry;
-}
+import { ribbonGeometry, type GlassShape } from "./glass-geometry";
+import { createInfinityLight } from "./infinity-light";
 
 // Analytic studio lighting keeps reflections sharp as the object rotates,
 // without an HDR download or a second full-resolution rendering pass.
@@ -164,7 +75,7 @@ function glassMaterial() {
   });
 }
 
-export function startScene(canvas: HTMLCanvasElement) {
+export function startScene(canvas: HTMLCanvasElement, shape: GlassShape) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) return;
   const renderer = new WebGLRenderer({
@@ -176,12 +87,23 @@ export function startScene(canvas: HTMLCanvasElement) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(28, 1, 0.1, 20);
   camera.position.z = 8.55;
-  const ribbon = new Mesh(ribbonGeometry(), glassMaterial());
+  const light = shape === "infinity" ? createInfinityLight() : null;
+  const ribbon = new Mesh(
+    ribbonGeometry(shape),
+    light?.material ?? glassMaterial(),
+  );
+  if (light) {
+    // Paint the diffuse glow behind the band and the central star above it.
+    ribbon.renderOrder = 1;
+    ribbon.add(light.dust, light.star);
+  }
   scene.add(ribbon);
   let visible = false;
   let frame = 0;
   let last = 0;
   let time = 0;
+  let hovered = false;
+  let response = 0;
   let yaw = 0,
     pitch = 0;
   let drag: { id: number; x: number; yaw: number } | undefined;
@@ -204,6 +126,11 @@ export function startScene(canvas: HTMLCanvasElement) {
     rotation.x = MathUtils.damp(rotation.x, x, 9, dt);
     rotation.y = MathUtils.damp(rotation.y, y, 9, dt);
     ribbon.position.y = Math.sin(time * 0.95) * 0.048;
+    if (light) {
+      response = MathUtils.damp(response, drag ? 1 : hovered ? 0.48 : 0, 6, dt);
+      light.update(time, response, canvas.height);
+      ribbon.scale.setScalar(1 - 0.025 * response);
+    }
     renderer.render(scene, camera);
     if (!canvas.hasAttribute("data-ready"))
       canvas.setAttribute("data-ready", "");
@@ -213,7 +140,11 @@ export function startScene(canvas: HTMLCanvasElement) {
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
-    const scale = Math.min(devicePixelRatio, 1.75, 1100 / Math.max(w, h));
+    const scale = Math.min(
+      Math.max(light ? 1.4 : 1, devicePixelRatio),
+      1.75,
+      1100 / Math.max(w, h),
+    );
     renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
     camera.aspect = w / h;
     camera.zoom = Math.min(1, w / h);
@@ -230,6 +161,7 @@ export function startScene(canvas: HTMLCanvasElement) {
       yaw = drag.yaw + ((e.clientX - drag.x) / canvas.clientWidth) * 4;
     } else {
       if (e.pointerType !== "mouse" || drag) return;
+      hovered = true;
       const rect = canvas.getBoundingClientRect();
       yaw = ((e.clientX - rect.left) / rect.width - 0.5) * 0.85;
       pitch = ((e.clientY - rect.top) / rect.height - 0.5) * 0.55;
@@ -238,6 +170,7 @@ export function startScene(canvas: HTMLCanvasElement) {
   }
   function reset() {
     if (drag) return;
+    hovered = false;
     yaw = pitch = 0;
     requestFrame();
   }
@@ -277,6 +210,7 @@ export function startScene(canvas: HTMLCanvasElement) {
     canvas.removeEventListener("webglcontextlost", showPoster);
     canvas.removeEventListener("webglcontextrestored", requestFrame);
     document.removeEventListener("visibilitychange", requestFrame);
+    light?.dispose();
     ribbon.geometry.dispose();
     ribbon.material.dispose();
     canvas.removeAttribute("data-ready");
